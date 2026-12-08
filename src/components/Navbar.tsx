@@ -1,7 +1,9 @@
 import { Compass, GitCompareArrows, MapPin, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { BRAND_INFO } from '../data/jatobaData';
+import { buildWhatsAppUrl } from '../utils/quoteUrl';
 import { InstagramIcon } from './InstagramIcon';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface NavbarProps {
   compareCount: number;
@@ -28,23 +30,31 @@ export function Navbar({ compareCount, onOpenCompare, onOpenQuickQuote }: Navbar
           <div className="flex items-center gap-4 text-[#C9D1CE] truncate">
             <span className="inline-flex items-center gap-1.5 font-medium text-[#FAF8F5]">
               <MapPin className="w-3.5 h-3.5 text-[#D94E1F] shrink-0" aria-hidden="true" />
-              Saídas regulares e privativas de Palmas - TO
+              Saídas de Palmas - TO · 2 a 5 dias
             </span>
             <span className="hidden md:inline text-white/25">|</span>
-            <span className="hidden md:inline">
-              Transporte 4x4 · Alimentação · Hospedagem · Atrativos
-            </span>
+            <span className="hidden md:inline">{BRAND_INFO.tagline}</span>
           </div>
-          <a
-            href={BRAND_INFO.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[#FAF8F5] hover:text-[#D94E1F] transition-colors font-medium shrink-0"
-          >
-            <InstagramIcon className="w-3.5 h-3.5 text-[#D94E1F]" />
-            <span>{BRAND_INFO.handle}</span>
-            <span className="text-white/50 tabular-nums">({BRAND_INFO.followers})</span>
-          </a>
+          <div className="flex items-center gap-3 shrink-0">
+            <a
+              href={buildWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1.5 text-[#4ADE80] hover:text-white transition-colors font-semibold"
+            >
+              <WhatsAppIcon className="w-3.5 h-3.5" />
+              <span>{BRAND_INFO.whatsappDisplay}</span>
+            </a>
+            <a
+              href={BRAND_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[#FAF8F5] hover:text-[#D94E1F] transition-colors font-medium"
+            >
+              <InstagramIcon className="w-3.5 h-3.5 text-[#D94E1F]" />
+              <span>{BRAND_INFO.handle}</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -92,7 +102,8 @@ export function Navbar({ compareCount, onOpenCompare, onOpenQuickQuote }: Navbar
             onClick={onOpenQuickQuote}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold bg-[#D94E1F] text-white hover:bg-[#B83D14] transition-colors cursor-pointer"
           >
-            Simular Expedição
+            <WhatsAppIcon className="w-4 h-4" />
+            <span>Consultar Datas</span>
           </button>
         </div>
 
@@ -137,16 +148,15 @@ export function Navbar({ compareCount, onOpenCompare, onOpenQuickQuote }: Navbar
                 Comparar Roteiros ({compareCount})
               </button>
             )}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenQuickQuote();
-              }}
-              className="w-full py-2.5 px-4 rounded-lg text-sm font-bold bg-[#D94E1F] text-white"
+            <a
+              href={buildWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-2.5 px-4 rounded-lg text-sm font-bold bg-[#128C7E] text-white flex items-center justify-center gap-2"
             >
-              Simular Minha Expedição
-            </button>
+              <WhatsAppIcon className="w-4 h-4" />
+              <span>Chamar no WhatsApp {BRAND_INFO.whatsappDisplay}</span>
+            </a>
           </div>
         </nav>
       )}

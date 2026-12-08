@@ -85,8 +85,8 @@ export function ExpeditionExplorer({
               className="bg-transparent text-sm font-semibold text-[#131917] focus:outline-none cursor-pointer"
             >
               <option value="recommended">Ordenar: Mais Procurados</option>
-              <option value="days-asc">Menor Duração (3 → 7 dias)</option>
-              <option value="days-desc">Maior Imersão (7 → 3 dias)</option>
+              <option value="days-asc">Menor Duração (2 → 5 dias)</option>
+              <option value="days-desc">Maior Imersão (5 → 2 dias)</option>
             </select>
           </div>
         </div>
@@ -136,7 +136,7 @@ export function ExpeditionExplorer({
             onClick={onResetFilters}
             className="mt-5 px-5 py-2.5 rounded-lg bg-[#D94E1F] hover:bg-[#B83D14] text-white text-sm font-bold cursor-pointer"
           >
-            Mostrar Todos os 6 Roteiros
+            Mostrar Todos os 5 Roteiros
           </button>
         </div>
       ) : (

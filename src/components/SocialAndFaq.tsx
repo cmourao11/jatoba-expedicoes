@@ -2,7 +2,9 @@ import { ChevronDown, Compass, ExternalLink, MapPin, Star } from 'lucide-react';
 import { useState } from 'react';
 import { BRAND_INFO, FAQS, REVIEWS } from '../data/jatobaData';
 import type { Expedition } from '../types/expedition';
+import { buildWhatsAppUrl } from '../utils/quoteUrl';
 import { InstagramIcon } from './InstagramIcon';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -15,7 +17,7 @@ export function SocialAndFaq({ onOpenQuoteModal }: SocialAndFaqProps) {
 
   return (
     <>
-      {/* Social Proof + Instagram Community Banner */}
+      {/* Social Proof + Instagram & WhatsApp Community Banner */}
       <section className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-2xl border border-[#E4DFD5] p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="flex items-start sm:items-center gap-4">
@@ -32,7 +34,7 @@ export function SocialAndFaq({ onOpenQuoteModal }: SocialAndFaqProps) {
                 </span>
               </div>
               <p className="mt-1 text-sm text-[#4D5753]">
-                🌴 {BRAND_INFO.territory} · 🚙 Roteiros completos · 🏕️ Transporte, Alimentação,
+                {BRAND_INFO.tagline} · 🌴 {BRAND_INFO.territory} · 🚙 Transporte, Alimentação,
                 Hospedagem e Atrativos
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-4 text-xs font-bold text-[#131917] tabular-nums">
@@ -40,7 +42,7 @@ export function SocialAndFaq({ onOpenQuoteModal }: SocialAndFaqProps) {
                 <span>·</span>
                 <span>{BRAND_INFO.followers} seguidores</span>
                 <span>·</span>
-                <span>Saídas de Palmas - TO</span>
+                <span>WhatsApp {BRAND_INFO.whatsappDisplay}</span>
               </div>
             </div>
           </div>
@@ -59,9 +61,10 @@ export function SocialAndFaq({ onOpenQuoteModal }: SocialAndFaqProps) {
             <button
               type="button"
               onClick={() => onOpenQuoteModal()}
-              className="flex-1 lg:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#D94E1F] hover:bg-[#B83D14] text-sm font-bold text-white transition-colors cursor-pointer"
+              className="flex-1 lg:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#128C7E] hover:bg-[#0D6E63] text-sm font-bold text-white transition-colors cursor-pointer"
             >
-              Montar Minha Cotação
+              <WhatsAppIcon className="w-4 h-4" />
+              <span>Falar no WhatsApp</span>
             </button>
           </div>
         </div>
@@ -84,7 +87,8 @@ export function SocialAndFaq({ onOpenQuoteModal }: SocialAndFaqProps) {
               <footer className="mt-4 pt-3 border-t border-[#EEEAE2]">
                 <div className="text-sm font-bold text-[#131917]">{rev.author}</div>
                 <div className="text-xs text-[#5A6560]">
-                  {rev.origin} · <span className="text-[#0B6E69] font-semibold">{rev.expedition}</span>
+                  {rev.origin} ·{' '}
+                  <span className="text-[#0B6E69] font-semibold">{rev.expedition}</span>
                 </div>
               </footer>
             </blockquote>
@@ -146,7 +150,7 @@ export function SocialAndFaq({ onOpenQuoteModal }: SocialAndFaqProps) {
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#131917] text-[#C9D1CE] border-t border-white/10 py-12">
+      <footer className="bg-[#131917] text-[#C9D1CE] border-t border-white/10 py-12 pb-24 sm:pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <div className="flex items-center gap-2.5">
@@ -156,8 +160,8 @@ export function SocialAndFaq({ onOpenQuoteModal }: SocialAndFaqProps) {
               <span className="font-extrabold text-white text-base">JATOBÁ EXPEDIÇÕES</span>
             </div>
             <p className="mt-3 text-sm text-[#9BA8A3] leading-relaxed">
-              Agência de turismo receptivo no Tocantins especializada em expedições 4x4 pelo Parque
-              Estadual do Jalapão e Serras Gerais, com tudo incluso e saídas de Palmas - TO.
+              {BRAND_INFO.tagline} Expedições 4x4 pelo Parque Estadual do Jalapão (2 a 5 dias) e
+              Serras Gerais (4 dias), com tudo incluso e saídas de Palmas - TO.
             </p>
           </div>
 
@@ -168,22 +172,22 @@ export function SocialAndFaq({ onOpenQuoteModal }: SocialAndFaqProps) {
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <a href="#roteiros" className="hover:text-white transition-colors">
+                  Jalapão Express (2 Dias)
+                </a>
+              </li>
+              <li>
+                <a href="#roteiros" className="hover:text-white transition-colors">
                   Jalapão Essencial (3 Dias)
                 </a>
               </li>
               <li>
                 <a href="#roteiros" className="hover:text-white transition-colors">
-                  Jalapão Completo Jatobá (4 Dias)
+                  Jalapão Completo Jatobá (4 e 5 Dias)
                 </a>
               </li>
               <li>
                 <a href="#roteiros" className="hover:text-white transition-colors">
-                  Serras Gerais Cristalino (4 e 5 Dias)
-                </a>
-              </li>
-              <li>
-                <a href="#roteiros" className="hover:text-white transition-colors">
-                  Grande Travessia Jalapão + Serras (7 Dias)
+                  Serras Gerais (4 Dias)
                 </a>
               </li>
             </ul>
@@ -197,21 +201,32 @@ export function SocialAndFaq({ onOpenQuoteModal }: SocialAndFaqProps) {
               <MapPin className="w-4 h-4 text-[#D94E1F] shrink-0" aria-hidden="true" />
               <span>Base operacional: Palmas - Tocantins, Brasil</span>
             </p>
-            <a
-              href={BRAND_INFO.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-white hover:text-[#F47B50] transition-colors"
-            >
-              <InstagramIcon className="w-4 h-4 text-[#D94E1F]" />
-              <span>instagram.com/jatobaexpedicoes</span>
-            </a>
+            <div className="mt-3 flex flex-col gap-2.5">
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-bold text-[#4ADE80] hover:text-white transition-colors"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                <span>WhatsApp {BRAND_INFO.whatsappDisplay}</span>
+              </a>
+              <a
+                href={BRAND_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-[#F47B50] transition-colors"
+              >
+                <InstagramIcon className="w-4 h-4 text-[#D94E1F]" />
+                <span>instagram.com/jatobaexpedicoes</span>
+              </a>
+            </div>
           </div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-white/10 text-xs text-[#7D8B85] flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>© {CURRENT_YEAR} Jatobá Expedições. Todos os direitos reservados.</span>
-          <span>Turismo consciente e valorização das comunidades locais do Tocantins.</span>
+          <span>Experiências que conectam você à natureza!</span>
         </div>
       </footer>
     </>

@@ -62,9 +62,9 @@ const vanillaController = `<script>
     }
     document.querySelectorAll('button').forEach(function(btn){
       var txt = (btn.textContent || '').trim();
-      if (/Simular|Consultar|Cotar|Montar|Roteiro Dia a Dia/i.test(txt)) {
+      if (/Simular|Consultar|Cotar|Montar|WhatsApp|Roteiro Dia a Dia/i.test(txt)) {
         btn.addEventListener('click', function(){
-          window.open('https://www.instagram.com/jatobaexpedicoes/', '_blank', 'noopener,noreferrer');
+          window.open('https://wa.me/556391310891?text=Ol%C3%A1%2C%20equipe%20Jatob%C3%A1%20Expedi%C3%A7%C3%B5es!%20Gostaria%20de%20inform%C3%A7%C3%B5es%20sobre%20os%20roteiros.', '_blank', 'noopener,noreferrer');
         });
       }
     });

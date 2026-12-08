@@ -61,7 +61,7 @@ export function IncludedSection() {
             <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-4 text-xs font-semibold text-[#8FD8D2]">
               <span>✓ Embarque no seu hotel em Palmas</span>
               <span>✓ Grupos reduzidos por 4x4</span>
-              <span>✓ Seguro viagem aventura</span>
+              <span>✓ Condutores locais credenciados</span>
             </div>
           </div>
 

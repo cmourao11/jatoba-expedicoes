@@ -16,10 +16,9 @@ export function HeroSearch({ filters, onUpdateFilters, totalMatches }: HeroSearc
   };
 
   const quickTabs: { label: string; region: RegionSlug; sub: string }[] = [
-    { label: 'Todos os Destinos', region: 'todos', sub: '6 roteiros' },
-    { label: 'Jalapão', region: 'jalapao', sub: 'Fervedouros & Dunas' },
-    { label: 'Serras Gerais', region: 'serras-gerais', sub: 'Rio Azuis & Cânions' },
-    { label: 'Travessia Conjugada', region: 'conjugado', sub: '7 dias completos' },
+    { label: 'Todos os Destinos', region: 'todos', sub: '5 roteiros' },
+    { label: 'Jalapão', region: 'jalapao', sub: '2, 3, 4 e 5 dias' },
+    { label: 'Serras Gerais', region: 'serras-gerais', sub: 'Roteiro de 4 dias' },
   ];
 
   return (
@@ -66,9 +65,9 @@ export function HeroSearch({ filters, onUpdateFilters, totalMatches }: HeroSearc
             <span className="text-[#F47B50]">Jalapão e Serras Gerais</span>.
           </h1>
           <p className="mt-4 text-base sm:text-lg text-[#D0D8D4] max-w-2xl leading-relaxed">
-            Saídas de <strong className="text-white font-semibold">Palmas - TO</strong> em veículos
-            4x4 preparados com hospedagem, alimentação regional completa e 100% dos atrativos já
-            inclusos no pacote.
+            {BRAND_INFO.tagline} Saídas de{' '}
+            <strong className="text-white font-semibold">Palmas - TO</strong> em veículos 4x4
+            preparados com hospedagem, alimentação regional e entradas dos atrativos inclusas.
           </p>
         </div>
 
@@ -131,7 +130,6 @@ export function HeroSearch({ filters, onUpdateFilters, totalMatches }: HeroSearc
                 <option value="todos">Jalapão &amp; Serras Gerais (Todos)</option>
                 <option value="jalapao">Parque Estadual do Jalapão</option>
                 <option value="serras-gerais">Serras Gerais do Tocantins</option>
-                <option value="conjugado">Combo Jalapão + Serras Gerais</option>
               </select>
             </div>
 
@@ -154,10 +152,11 @@ export function HeroSearch({ filters, onUpdateFilters, totalMatches }: HeroSearc
                 }
                 className="mt-1 w-full bg-transparent text-sm font-bold text-[#131917] focus:outline-none cursor-pointer tabular-nums"
               >
-                <option value="todos">Qualquer duração (3 a 7 dias)</option>
-                <option value="3">3 Dias / 2 Noites (Escapada)</option>
+                <option value="todos">Qualquer duração (2 a 5 dias)</option>
+                <option value="2">2 Dias / 1 Noite (Express)</option>
+                <option value="3">3 Dias / 2 Noites (Essencial)</option>
                 <option value="4">4 Dias / 3 Noites (Clássico)</option>
-                <option value="5+">5 a 7 Dias (Imersão Completa)</option>
+                <option value="5">5 Dias / 4 Noites (Imersão)</option>
               </select>
             </div>
 
@@ -177,7 +176,7 @@ export function HeroSearch({ filters, onUpdateFilters, totalMatches }: HeroSearc
                 className="mt-1 w-full bg-transparent text-sm font-bold text-[#131917] focus:outline-none cursor-pointer"
               >
                 <option value="todos">Grupo ou Privativo</option>
-                <option value="compartilhado">Grupo Compartilhado</option>
+                <option value="compartilhado">Carro Compartilhado</option>
                 <option value="privativo">4x4 Exclusivo Privativo</option>
               </select>
             </div>
@@ -218,7 +217,7 @@ export function HeroSearch({ filters, onUpdateFilters, totalMatches }: HeroSearc
           </div>
         </form>
 
-        {/* All-Inclusive Pillars Bar (Jalapão Oficial Clarity) */}
+        {/* All-Inclusive Pillars Bar */}
         <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm text-[#DCE3DF]">
           {BRAND_INFO.pillars.map((pillar) => (
             <div

@@ -1,4 +1,4 @@
-export type RegionSlug = 'todos' | 'jalapao' | 'serras-gerais' | 'conjugado';
+export type RegionSlug = 'todos' | 'jalapao' | 'serras-gerais';
 
 export type ModalitySlug = 'todos' | 'compartilhado' | 'privativo';
 
@@ -66,7 +66,7 @@ export interface FaqItem {
 
 export interface SearchFilters {
   region: RegionSlug;
-  duration: 'todos' | '3' | '4' | '5+';
+  duration: 'todos' | '2' | '3' | '4' | '5';
   modality: ModalitySlug;
   travelers: number;
   query: string;

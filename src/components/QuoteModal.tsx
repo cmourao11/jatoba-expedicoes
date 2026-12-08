@@ -2,7 +2,8 @@ import { Check, Copy, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { BRAND_INFO, EXPEDITIONS, SEASON_MONTHS } from '../data/jatobaData';
 import type { Expedition } from '../types/expedition';
-import { buildQuoteMessage } from '../utils/quoteUrl';
+import { buildQuoteMessage, buildWhatsAppUrl } from '../utils/quoteUrl';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface QuoteModalProps {
   initialExpedition: Expedition | null;
@@ -19,9 +20,9 @@ export function QuoteModal({
 }: QuoteModalProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const [chosenExpId, setChosenExpId] = useState<string>(
-    initialExpedition?.id ?? EXPEDITIONS[1].id
+    initialExpedition?.id ?? EXPEDITIONS[2].id
   );
-  const [modalityLabel, setModalityLabel] = useState('Grupo Compartilhado');
+  const [modalityLabel, setModalityLabel] = useState('Carro Compartilhado');
   const [travelers, setTravelers] = useState(initialTravelers);
   const [month, setMonth] = useState(initialMonth || 'Julho');
   const [name, setName] = useState('');
@@ -36,7 +37,7 @@ export function QuoteModal({
     return () => window.removeEventListener('keydown', handleKey);
   }, [onClose]);
 
-  const activeExp = EXPEDITIONS.find((e) => e.id === chosenExpId) ?? EXPEDITIONS[1];
+  const activeExp = EXPEDITIONS.find((e) => e.id === chosenExpId) ?? EXPEDITIONS[2];
 
   const messagePreview = buildQuoteMessage({
     expeditionTitle: activeExp.title,
@@ -48,15 +49,16 @@ export function QuoteModal({
     travelerName: name,
   });
 
-  const handleCopyAndOpenInstagram = async () => {
+  const whatsappDirectHref = buildWhatsAppUrl(messagePreview);
+
+  const handleCopyMessage = async () => {
     try {
       await navigator.clipboard.writeText(messagePreview);
       setCopied(true);
-      setTimeout(() => setCopied(false), 3500);
+      setTimeout(() => setCopied(false), 3000);
     } catch {
       // Clipboard fallback ignored if blocked
     }
-    window.open(BRAND_INFO.instagramUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -73,11 +75,11 @@ export function QuoteModal({
       >
         <div className="bg-[#131917] text-white px-5 py-4 flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#F47B50]">
-              Atendimento Direto {BRAND_INFO.handle}
+            <span className="text-xs font-bold uppercase tracking-wider text-[#4ADE80]">
+              Atendimento Direto · WhatsApp {BRAND_INFO.whatsappDisplay}
             </span>
             <h2 id="quote-modal-title" className="text-lg font-extrabold">
-              Simular Cotação de Expedição
+              Consultar Datas e Disponibilidade
             </h2>
           </div>
           <button
@@ -124,7 +126,7 @@ export function QuoteModal({
                 onChange={(e) => setModalityLabel(e.target.value)}
                 className="w-full px-3 py-2.5 rounded-lg border border-[#D4CEC2] text-sm font-semibold bg-[#FAF8F5]"
               >
-                <option value="Grupo Compartilhado">Grupo Compartilhado</option>
+                <option value="Carro Compartilhado">Carro Compartilhado</option>
                 <option value="4x4 Privativo Exclusivo">4x4 Privativo Exclusivo</option>
               </select>
             </div>
@@ -185,7 +187,7 @@ export function QuoteModal({
 
           <div className="bg-[#FAF8F5] border border-[#E4DFD5] rounded-lg p-3">
             <span className="block text-[11px] font-bold uppercase text-[#5A6560] mb-1">
-              Resumo pronto para enviar:
+              Mensagem pronta para enviar no WhatsApp:
             </span>
             <pre className="text-xs text-[#2B3330] whitespace-pre-wrap font-sans leading-relaxed">
               {messagePreview}
@@ -193,27 +195,33 @@ export function QuoteModal({
           </div>
 
           <div className="flex flex-col gap-2 pt-1">
+            <a
+              href={whatsappDirectHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-3 px-4 rounded-lg bg-[#128C7E] hover:bg-[#0D6E63] text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors"
+            >
+              <WhatsAppIcon className="w-4 h-4" />
+              <span>Enviar Direto no WhatsApp</span>
+            </a>
+
             <button
               type="button"
-              onClick={handleCopyAndOpenInstagram}
-              className="w-full py-3 px-4 rounded-lg bg-[#D94E1F] hover:bg-[#B83D14] text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors"
+              onClick={handleCopyMessage}
+              className="w-full py-2.5 px-4 rounded-lg border border-[#D4CEC2] hover:bg-[#FAF8F5] text-[#131917] text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
               {copied ? (
                 <>
-                  <Check className="w-4 h-4" aria-hidden="true" />
-                  <span>Resumo Copiado! Abrindo @jatobaexpedicoes...</span>
+                  <Check className="w-3.5 h-3.5 text-[#0B6E69]" aria-hidden="true" />
+                  <span>Texto copiado para a área de transferência!</span>
                 </>
               ) : (
                 <>
-                  <Copy className="w-4 h-4" aria-hidden="true" />
-                  <span>Copiar Pedido e Abrir @jatobaexpedicoes</span>
+                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Copiar Resumo</span>
                 </>
               )}
             </button>
-            <p className="text-[11px] text-center text-[#5A6560]">
-              Copiamos automaticamente os dados acima para você colar na DM ou no link oficial da
-              bio da Jatobá Expedições.
-            </p>
           </div>
         </div>
       </div>

@@ -1,4 +1,3 @@
-import { MessageSquareText } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { AttractionsShowcase } from './components/AttractionsShowcase';
 import { CompareModal } from './components/CompareModal';
@@ -10,8 +9,10 @@ import { Navbar } from './components/Navbar';
 import { QuoteModal } from './components/QuoteModal';
 import { SeasonalityPlanner } from './components/SeasonalityPlanner';
 import { SocialAndFaq } from './components/SocialAndFaq';
+import { WhatsAppIcon } from './components/WhatsAppIcon';
 import { EXPEDITIONS } from './data/jatobaData';
 import type { Expedition, SearchFilters } from './types/expedition';
+import { buildWhatsAppUrl } from './utils/quoteUrl';
 
 const INITIAL_FILTERS: SearchFilters = {
   region: 'todos',
@@ -37,9 +38,10 @@ export function App() {
   const filteredExpeditions = useMemo(() => {
     return EXPEDITIONS.filter((exp) => {
       if (filters.region !== 'todos' && exp.region !== filters.region) return false;
+      if (filters.duration === '2' && exp.days !== 2) return false;
       if (filters.duration === '3' && exp.days !== 3) return false;
       if (filters.duration === '4' && exp.days !== 4) return false;
-      if (filters.duration === '5+' && exp.days < 5) return false;
+      if (filters.duration === '5' && exp.days !== 5) return false;
       if (filters.modality !== 'todos' && !exp.modalities.includes(filters.modality)) return false;
 
       if (filters.query.trim()) {
@@ -119,19 +121,20 @@ export function App() {
         <SocialAndFaq onOpenQuoteModal={handleOpenQuote} />
       </main>
 
-      {/* Persistent Conversion Floating Button */}
-      {compareIds.length === 0 && (
-        <button
-          type="button"
-          data-clickmax-cta="floating-quote"
-          onClick={() => handleOpenQuote()}
-          className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#D94E1F] hover:bg-[#B83D14] text-white text-xs sm:text-sm font-extrabold shadow-xl border border-white/15 transition-colors cursor-pointer"
-          aria-label="Solicitar cotação rápida da expedição"
-        >
-          <MessageSquareText className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>Cotar Expedição 4x4</span>
-        </button>
-      )}
+      {/* Persistent Floating Direct WhatsApp Button (follows scroll across entire site) */}
+      <a
+        href={buildWhatsAppUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-clickmax-cta="floating-whatsapp"
+        aria-label="Falar agora pelo WhatsApp (63) 9131-0891"
+        className={`fixed right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#128C7E] hover:bg-[#0D6E63] text-white text-xs sm:text-sm font-extrabold shadow-2xl border-2 border-white/25 transition-all ${
+          compareIds.length > 0 ? 'bottom-24 sm:bottom-20' : 'bottom-5'
+        }`}
+      >
+        <WhatsAppIcon className="w-5 h-5 shrink-0 text-[#4ADE80]" />
+        <span>Chamar no WhatsApp</span>
+      </a>
 
       <ItineraryModal
         expedition={detailExpedition}

@@ -16,8 +16,8 @@ export function sanitizeInput(raw: string): string {
 
 export function buildQuoteMessage(payload: QuotePayload): string {
   const lines = [
-    `Olá, equipe ${BRAND_INFO.name} (${BRAND_INFO.handle})!`,
-    `Gostaria de receber valores e próximas datas de saída de Palmas - TO:`,
+    `Olá, equipe ${BRAND_INFO.name}!`,
+    `Gostaria de consultar disponibilidade e valores de saída de Palmas - TO:`,
     `• Roteiro: ${sanitizeInput(payload.expeditionTitle)}`,
   ];
 
@@ -37,4 +37,11 @@ export function buildQuoteMessage(payload: QuotePayload): string {
   }
 
   return lines.join('\n');
+}
+
+export function buildWhatsAppUrl(customMessage?: string): string {
+  const text =
+    customMessage ??
+    `Olá, equipe ${BRAND_INFO.name}! Vim pelo site e gostaria de informações sobre os roteiros pelo Jalapão e Serras Gerais.`;
+  return `${BRAND_INFO.whatsappUrl}?text=${encodeURIComponent(text)}`;
 }
