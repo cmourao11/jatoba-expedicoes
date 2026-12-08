@@ -20,7 +20,7 @@ export function IncludedSection() {
             Roteiros completos para você viver o Cerrado sem imprevistos
           </h2>
           <p className="mt-1.5 sm:mt-2 text-xs sm:text-base text-[#4D5753] leading-relaxed">
-            No Jalapão e nas Serras Gerais as distâncias são longas e remotas. Cuidamos de toda a
+            No Jalapão as distâncias são longas e remotas. Cuidamos de toda a
             operação terrestre de ponta a ponta a partir de Palmas - TO.
           </p>
         </div>

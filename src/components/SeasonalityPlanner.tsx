@@ -18,7 +18,7 @@ export function SeasonalityPlanner({ onPickMonthForQuote }: SeasonalityPlannerPr
             Planejador Inteligente de Temporada
           </span>
           <h2 className="mt-1 text-xl sm:text-3xl font-extrabold text-white">
-            Qual a melhor época para ir ao Jalapão e Serras Gerais?
+            Qual a melhor época para ir ao Jalapão?
           </h2>
           <p className="mt-1.5 sm:mt-2 text-xs sm:text-base text-[#C9D1CE]">
             Faz sol o ano inteiro no Tocantins e os fervedouros nunca turvam. Clique em cada mês

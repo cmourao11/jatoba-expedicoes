@@ -160,8 +160,8 @@ export function SocialAndFaq({ onOpenQuoteModal }: SocialAndFaqProps) {
               <span className="font-extrabold text-white text-base">JATOBÁ EXPEDIÇÕES</span>
             </div>
             <p className="mt-3 text-sm text-[#9BA8A3] leading-relaxed">
-              {BRAND_INFO.tagline} Expedições 4x4 pelo Parque Estadual do Jalapão (2 a 5 dias) e
-              Serras Gerais (4 dias), com tudo incluso e saídas de Palmas - TO.
+              {BRAND_INFO.tagline} Expedições 4x4 pelo Parque Estadual do Jalapão (2 a 5 dias),
+              com tudo incluso e saídas de Palmas - TO.
             </p>
           </div>
 
@@ -183,11 +183,6 @@ export function SocialAndFaq({ onOpenQuoteModal }: SocialAndFaqProps) {
               <li>
                 <a href="#roteiros" className="hover:text-white transition-colors">
                   Jalapão Completo Jatobá (4 e 5 Dias)
-                </a>
-              </li>
-              <li>
-                <a href="#roteiros" className="hover:text-white transition-colors">
-                  Serras Gerais (4 Dias)
                 </a>
               </li>
             </ul>

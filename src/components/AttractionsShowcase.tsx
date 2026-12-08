@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { ATTRACTIONS } from '../data/jatobaData';
 
 export function AttractionsShowcase() {
-  const [regionTab, setRegionTab] = useState<'Todos' | 'Jalapão' | 'Serras Gerais'>('Todos');
+  const [regionTab, setRegionTab] = useState<'Todos' | 'Jalapão'>('Todos');
 
   const visible =
     regionTab === 'Todos'
@@ -23,7 +23,7 @@ export function AttractionsShowcase() {
         </div>
 
         <div className="inline-flex rounded-lg bg-[#F2EFE9] p-1 border border-[#E4DFD5] self-start">
-          {(['Todos', 'Jalapão', 'Serras Gerais'] as const).map((tab) => (
+          {(['Todos', 'Jalapão'] as const).map((tab) => (
             <button
               key={tab}
               type="button"

@@ -16,9 +16,8 @@ export function HeroSearch({ filters, onUpdateFilters, totalMatches }: HeroSearc
   };
 
   const quickTabs: { label: string; region: RegionSlug; sub: string }[] = [
-    { label: 'Todos os Destinos', region: 'todos', sub: '5 roteiros' },
+    { label: 'Todos os Destinos', region: 'todos', sub: '4 roteiros' },
     { label: 'Jalapão', region: 'jalapao', sub: '2, 3, 4 e 5 dias' },
-    { label: 'Serras Gerais', region: 'serras-gerais', sub: 'Roteiro de 4 dias' },
   ];
 
   return (
@@ -62,7 +61,7 @@ export function HeroSearch({ filters, onUpdateFilters, totalMatches }: HeroSearc
         <div className="max-w-3xl">
           <h1 className="text-2xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.15]">
             Compare e viva expedições completas pelo{' '}
-            <span className="text-[#F47B50]">Jalapão e Serras Gerais</span>.
+            <span className="text-[#F47B50]">Jalapão</span>.
           </h1>
           <p className="mt-2.5 sm:mt-4 text-sm sm:text-lg text-[#D0D8D4] max-w-2xl leading-relaxed">
             {BRAND_INFO.tagline} Saídas de{' '}
@@ -129,7 +128,6 @@ export function HeroSearch({ filters, onUpdateFilters, totalMatches }: HeroSearc
               >
                 <option value="todos">Todos (TO)</option>
                 <option value="jalapao">Jalapão</option>
-                <option value="serras-gerais">Serras Gerais</option>
               </select>
             </div>
 

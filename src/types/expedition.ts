@@ -1,4 +1,4 @@
-export type RegionSlug = 'todos' | 'jalapao' | 'serras-gerais';
+export type RegionSlug = 'todos' | 'jalapao';
 
 export type ModalitySlug = 'todos' | 'compartilhado' | 'privativo';
 
@@ -39,7 +39,7 @@ export interface Attraction {
   id: string;
   name: string;
   municipality: string;
-  region: 'Jalapão' | 'Serras Gerais';
+  region: 'Jalapão';
   tag: string;
   image: string;
   description: string;

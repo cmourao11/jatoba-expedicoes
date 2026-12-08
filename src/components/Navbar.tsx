@@ -69,7 +69,7 @@ export function Navbar({ compareCount, onOpenCompare, onOpenQuickQuote }: Navbar
               JATOBÁ <span className="text-[#D94E1F]">EXPEDIÇÕES</span>
             </span>
             <span className="block text-[10px] sm:text-[11px] font-medium text-[#9BA8A3] tracking-wide uppercase">
-              Jalapão &amp; Serras Gerais · TO
+              Jalapão · TO
             </span>
           </div>
         </a>

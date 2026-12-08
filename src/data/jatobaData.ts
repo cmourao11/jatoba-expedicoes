@@ -12,7 +12,7 @@ export const BRAND_INFO = {
   followers: '11,1 mil',
   postsCount: 89,
   followingCount: '1.265',
-  territory: 'Jalapão e Serras Gerais - TO',
+  territory: 'Jalapão - TO',
   departureOrigin: 'Palmas - TO (Aeroporto PMW ou Hotéis)',
   tagline: 'Experiências que conectam você à natureza!',
   pillars: [
@@ -186,72 +186,6 @@ export const EXPEDITIONS: Expedition[] = [
     ],
   },
   {
-    id: 'serras-gerais-4d',
-    slug: 'serras-gerais-4-dias',
-    title: 'Serras Gerais',
-    subtitle: 'Roteiro oficial de 4 dias: Natividade, Dianópolis, Prainhas do Pequizeiro e Puçá, Cachoeira da Sombra, Rio Azuis e Lagoas.',
-    region: 'serras-gerais',
-    regionLabel: 'Serras Gerais - TO',
-    days: 4,
-    nights: 3,
-    departureCity: 'Palmas - TO',
-    modalities: ['compartilhado', 'privativo'],
-    difficulty: 'Leve a Moderado',
-    badge: 'Roteiro Exclusivo',
-    featuredScore: 97,
-    image: './images/rio-azuis.jpg',
-    imageAlt: 'Águas cristalinas em tom azul intenso do Rio Azuis nas Serras Gerais do Tocantins',
-    idealFor: 'Quem busca história colonial, rios azul-turquesa, lagoas cristalinas e cenários preservados',
-    mainAttractions: [
-      'Ruínas N. Sra. do Rosário dos Pretos & Ourives',
-      'Prainha do Pequizeiro & Puçá',
-      'Cachoeira da Sombra',
-      'Rio Azuis',
-      'Lagoa Bonita',
-      'Lagoa da Serra',
-    ],
-    baseCities: ['Dianópolis', 'Aurora do Tocantins'],
-    mealsCount: '3 cafés, 4 almoços e 3 jantares',
-    itinerary: [
-      {
-        day: 1,
-        title: 'Palmas → Vivência Histórica & Ourives → Dianópolis',
-        baseCity: 'Dianópolis',
-        description:
-          'Saída de Palmas às 7h. Vivência cultural nas Ruínas da Igreja Nossa Senhora do Rosário dos Pretos e Loja do Amor Perfeito, parada para almoço e visita ao ofício tradicional de ourives (manipulação de ouro), com pernoite em Dianópolis.',
-        highlights: [
-          'Saída de Palmas às 7h',
-          'Ruínas N. Sra. do Rosário dos Pretos & Loja Amor Perfeito',
-          'Ourives (manipulação de ouro)',
-        ],
-      },
-      {
-        day: 2,
-        title: 'Dianópolis → Prainhas & Cachoeira da Sombra → Aurora',
-        baseCity: 'Aurora do Tocantins',
-        description:
-          'Saída de Dianópolis às 8h para curtir as águas claras da Prainha do Pequizeiro e da Prainha do Puçá. Parada para almoço, visita à Cachoeira da Sombra e pernoite em Aurora do Tocantins.',
-        highlights: ['Prainha do Pequizeiro', 'Prainha do Puçá', 'Cachoeira da Sombra'],
-      },
-      {
-        day: 3,
-        title: 'Aurora → Rio Azuis → Lagoa Bonita → Dianópolis',
-        baseCity: 'Dianópolis',
-        description:
-          'Saída de Aurora às 8h para conhecer o impressionante Rio Azuis (menor rio do Brasil e da América Latina), parada para almoço e tarde na Lagoa Bonita com retorno para pernoite em Dianópolis.',
-        highlights: ['Rio Azuis', 'Parada para almoço regional', 'Lagoa Bonita'],
-      },
-      {
-        day: 4,
-        title: 'Dianópolis → Lagoa da Serra → Retorno a Palmas',
-        baseCity: 'Palmas - TO',
-        description:
-          'Saída de Dianópolis às 8h rumo à encantadora Lagoa da Serra cercada pelas serras tocantinenses, parada para almoço e retorno confortável a Palmas.',
-        highlights: ['Lagoa da Serra', 'Almoço de despedida', 'Retorno a Palmas'],
-      },
-    ],
-  },
-  {
     id: 'jalapao-imersao-5d',
     slug: 'jalapao-imersao-5-dias',
     title: 'Jalapão Imersão',
@@ -334,17 +268,6 @@ export const ATTRACTIONS: Attraction[] = [
     description:
       'Cercado por buritis e vegetação nativa preservada, a pressão da nascente subterrânea impede qualquer pessoa de afundar em uma experiência de gravidade zero.',
     guideTip: 'Acesso controlado por pequenos grupos de cada vez para preservar o silêncio e a transparência absoluta.',
-  },
-  {
-    id: 'rio-azuis',
-    name: 'Rio Azuis',
-    municipality: 'Aurora do Tocantins',
-    region: 'Serras Gerais',
-    tag: 'Menor Rio da América Latina',
-    image: './images/rio-azuis.jpg',
-    description:
-      'Brotando diretamente das rochas calcárias com um tom azul-neon hipnotizante, percorre apenas 147 metros antes de desaguar no Rio Sobrado.',
-    guideTip: 'Não é permitido entrar com protetor solar ou repelente químico; visitamos logo cedo com incidência solar perfeita.',
   },
   {
     id: 'dunas-jalapao',
@@ -575,10 +498,10 @@ export const REVIEWS = [
     id: 'rev-2',
     author: 'Lucas Albuquerque',
     origin: 'Belo Horizonte, MG',
-    expedition: 'Serras Gerais · 4 Dias',
+    expedition: 'Jalapão Completo Jatobá · 4 Dias',
     rating: 5,
     comment:
-      'Já conhecia o Jalapão e voltei com a Jatobá Expedições para fazer Serras Gerais. O Rio Azuis, as prainhas e a Lagoa da Serra são de outro planeta. Logística nota mil e grupo super alto-astral.',
+      'A experiência no Jalapão foi inesquecível. Os fervedouros, as cachoeiras e as Dunas são de outro planeta. Logística nota mil e grupo super alto-astral.',
   },
   {
     id: 'rev-3',
@@ -606,9 +529,9 @@ export const FAQS: FaqItem[] = [
   },
   {
     category: 'Pacotes',
-    question: 'Quais durações de roteiro vocês operam no Jalapão e nas Serras Gerais?',
+    question: 'Quais durações de roteiro vocês operam no Jalapão?',
     answer:
-      'No Jalapão operamos roteiros completos de 2, 3, 4 e 5 dias (máximo de 5 dias). Para as Serras Gerais operamos o roteiro exclusivo de 4 dias passando por vivências históricas, prainhas, Cachoeira da Sombra, Rio Azuis, Lagoa Bonita e Lagoa da Serra.',
+      'No Jalapão operamos roteiros completos de 2, 3, 4 e 5 dias (máximo de 5 dias), com opções para diferentes ritmos e períodos de viagem.',
   },
   {
     category: 'Bagagem',

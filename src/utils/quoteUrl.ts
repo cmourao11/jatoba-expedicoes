@@ -42,6 +42,6 @@ export function buildQuoteMessage(payload: QuotePayload): string {
 export function buildWhatsAppUrl(customMessage?: string): string {
   const text =
     customMessage ??
-    `Olá, equipe ${BRAND_INFO.name}! Vim pelo site e gostaria de informações sobre os roteiros pelo Jalapão e Serras Gerais.`;
+    `Olá, equipe ${BRAND_INFO.name}! Vim pelo site e gostaria de informações sobre os roteiros pelo Jalapão.`;
   return `${BRAND_INFO.whatsappUrl}?text=${encodeURIComponent(text)}`;
 }
