@@ -23,7 +23,7 @@ export function Navbar({ compareCount, onOpenCompare, onOpenQuickQuote }: Navbar
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#131917] text-[#FAF8F5] border-b border-white/10">
+    <header className="sticky top-0 z-40 bg-[#26372D] text-[#FAF8F5] border-b border-white/10">
       {/* Top Authority Strip (hidden on compact mobile to save above-the-fold space) */}
       <div className="hidden sm:block bg-[#0D1210] border-b border-white/5 text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between gap-4">

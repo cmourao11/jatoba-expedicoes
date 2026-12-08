@@ -5,6 +5,7 @@ import { ExpeditionExplorer } from './components/ExpeditionExplorer';
 import { HeroSearch } from './components/HeroSearch';
 import { IncludedSection } from './components/IncludedSection';
 import { ItineraryModal } from './components/ItineraryModal';
+import { JatobaIntro } from './components/JatobaIntro';
 import { Navbar } from './components/Navbar';
 import { QuoteModal } from './components/QuoteModal';
 import { SeasonalityPlanner } from './components/SeasonalityPlanner';
@@ -86,6 +87,7 @@ export function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#131917]">
+      <JatobaIntro />
       <Navbar
         compareCount={compareIds.length}
         onOpenCompare={() => setCompareOpen(true)}

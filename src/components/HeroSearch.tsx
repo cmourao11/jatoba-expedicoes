@@ -21,19 +21,19 @@ export function HeroSearch({ filters, onUpdateFilters, totalMatches }: HeroSearc
   ];
 
   return (
-    <section className="relative bg-[#131917] text-[#FAF8F5] overflow-hidden border-b border-[#25302C]">
+    <section className="relative bg-[#26372D] text-[#FAF8F5] overflow-hidden border-b border-[#D94E1F]/40">
       {/* Editorial Background Image + High-Contrast Scrim */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <img
           src="./images/hero-jalapao.jpg"
           alt=""
-          className="w-full h-full object-cover object-center opacity-35"
+          className="w-full h-full object-cover object-[62%_center] opacity-75 sm:object-center sm:opacity-60"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(19,25,23,0.82) 0%, rgba(19,25,23,0.74) 52%, rgba(19,25,23,0.97) 100%)',
+              'linear-gradient(180deg, rgba(19,25,23,0.22) 0%, rgba(19,25,23,0.45) 42%, rgba(19,25,23,0.78) 100%)',
           }}
         />
       </div>
@@ -41,7 +41,7 @@ export function HeroSearch({ filters, onUpdateFilters, totalMatches }: HeroSearc
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-7 sm:pt-14 sm:pb-16">
         {/* Top Tag + Real Social Authority */}
         <div className="flex flex-wrap items-center gap-2 mb-3 sm:mb-5">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0B6E69]/90 text-[11px] sm:text-xs font-semibold tracking-wide uppercase text-white">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0B6E69]/95 text-[11px] sm:text-xs font-semibold tracking-wide uppercase text-white">
             <Compass className="w-3.5 h-3.5" aria-hidden="true" />
             Ecoturismo 4x4 · Tocantins
           </span>

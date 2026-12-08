@@ -49,7 +49,7 @@ export function IncludedSection() {
 
         {/* Clear Included vs Not Included Split */}
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-7 bg-[#131917] text-white rounded-xl p-6 flex flex-col justify-between">
+          <div className="lg:col-span-7 bg-[#26372D] text-white rounded-xl p-6 flex flex-col justify-between">
             <div>
               <h3 className="text-base sm:text-lg font-extrabold flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-[#34B3A8]" aria-hidden="true" />

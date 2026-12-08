@@ -35,3 +35,25 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+@keyframes intro-car-drive {
+  from { transform: translateX(-150px); }
+  to { transform: translateX(170px); }
+}
+
+@keyframes intro-fade-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+.intro-car {
+  animation: intro-car-drive 1.25s cubic-bezier(.35,.02,.62,1) both;
+}
+
+.jatoba-intro {
+  animation: intro-fade-out .35s ease-out 1.35s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-car { animation-duration: .01ms; }
+  .jatoba-intro { animation-duration: .01ms; animation-delay: 1.2s; }
+}

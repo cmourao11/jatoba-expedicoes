@@ -11,7 +11,7 @@ export function SeasonalityPlanner({ onPickMonthForQuote }: SeasonalityPlannerPr
   const current = SEASON_MONTHS[selectedIdx];
 
   return (
-    <section id="quando-ir" className="bg-[#131917] text-[#FAF8F5] py-9 sm:py-20">
+    <section id="quando-ir" className="bg-[#26372D] text-[#FAF8F5] py-9 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#F47B50]">
@@ -93,7 +93,7 @@ export function SeasonalityPlanner({ onPickMonthForQuote }: SeasonalityPlannerPr
           </div>
 
           <div className="lg:col-span-5 grid grid-cols-2 gap-3">
-            <div className="bg-[#131917] border border-white/10 rounded-lg p-3.5">
+            <div className="bg-[#31483A] border border-white/15 rounded-lg p-3.5">
               <div className="flex items-center gap-1.5 text-xs text-[#9BA8A3]">
                 <Droplets className="w-4 h-4 text-[#34B3A8]" aria-hidden="true" />
                 <span>Transparência</span>
@@ -103,7 +103,7 @@ export function SeasonalityPlanner({ onPickMonthForQuote }: SeasonalityPlannerPr
               </p>
             </div>
 
-            <div className="bg-[#131917] border border-white/10 rounded-lg p-3.5">
+            <div className="bg-[#31483A] border border-white/15 rounded-lg p-3.5">
               <div className="flex items-center gap-1.5 text-xs text-[#9BA8A3]">
                 <Sun className="w-4 h-4 text-[#E5A93B]" aria-hidden="true" />
                 <span>Volume Cachoeiras</span>
@@ -113,7 +113,7 @@ export function SeasonalityPlanner({ onPickMonthForQuote }: SeasonalityPlannerPr
               </p>
             </div>
 
-            <div className="bg-[#131917] border border-white/10 rounded-lg p-3.5">
+            <div className="bg-[#31483A] border border-white/15 rounded-lg p-3.5">
               <div className="flex items-center gap-1.5 text-xs text-[#9BA8A3]">
                 <Thermometer className="w-4 h-4 text-[#F47B50]" aria-hidden="true" />
                 <span>Média Diurna</span>
@@ -123,7 +123,7 @@ export function SeasonalityPlanner({ onPickMonthForQuote }: SeasonalityPlannerPr
               </p>
             </div>
 
-            <div className="bg-[#131917] border border-white/10 rounded-lg p-3.5">
+            <div className="bg-[#31483A] border border-white/15 rounded-lg p-3.5">
               <div className="flex items-center gap-1.5 text-xs text-[#9BA8A3]">
                 <Users className="w-4 h-4 text-[#8FD8D2]" aria-hidden="true" />
                 <span>Fluxo nos Atrativos</span>
