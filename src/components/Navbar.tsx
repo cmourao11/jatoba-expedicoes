@@ -24,8 +24,8 @@ export function Navbar({ compareCount, onOpenCompare, onOpenQuickQuote }: Navbar
 
   return (
     <header className="sticky top-0 z-40 bg-[#131917] text-[#FAF8F5] border-b border-white/10">
-      {/* Top Authority Strip */}
-      <div className="bg-[#0D1210] border-b border-white/5 text-xs">
+      {/* Top Authority Strip (hidden on compact mobile to save above-the-fold space) */}
+      <div className="hidden sm:block bg-[#0D1210] border-b border-white/5 text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 text-[#C9D1CE] truncate">
             <span className="inline-flex items-center gap-1.5 font-medium text-[#FAF8F5]">
@@ -59,16 +59,16 @@ export function Navbar({ compareCount, onOpenCompare, onOpenQuickQuote }: Navbar
       </div>
 
       {/* Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <a href="#" className="flex items-center gap-3 group" aria-label="Jatobá Expedições - Início">
-          <div className="w-9 h-9 rounded-lg bg-[#D94E1F] flex items-center justify-center text-white shadow-sm group-hover:bg-[#B83D14] transition-colors">
-            <Compass className="w-5 h-5" aria-hidden="true" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
+        <a href="#" className="flex items-center gap-2.5 sm:gap-3 group" aria-label="Jatobá Expedições - Início">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#D94E1F] flex items-center justify-center text-white shadow-sm group-hover:bg-[#B83D14] transition-colors">
+            <Compass className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
           </div>
           <div className="leading-tight">
-            <span className="block font-extrabold text-base tracking-tight text-white">
+            <span className="block font-extrabold text-sm sm:text-base tracking-tight text-white">
               JATOBÁ <span className="text-[#D94E1F]">EXPEDIÇÕES</span>
             </span>
-            <span className="block text-[11px] font-medium text-[#9BA8A3] tracking-wide uppercase">
+            <span className="block text-[10px] sm:text-[11px] font-medium text-[#9BA8A3] tracking-wide uppercase">
               Jalapão &amp; Serras Gerais · TO
             </span>
           </div>

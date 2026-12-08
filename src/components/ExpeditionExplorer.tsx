@@ -45,36 +45,36 @@ export function ExpeditionExplorer({
     filters.query.trim() !== '';
 
   return (
-    <section id="roteiros" className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="roteiros" className="py-9 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Section Header + KAYAK Filter/Sort Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#E4DFD5]">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-5 sm:pb-6 border-b border-[#E4DFD5]">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#0B6E69]">
+          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0B6E69]">
             Roteiros Completos · Saídas de Palmas - TO
           </span>
-          <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#131917]">
+          <h2 className="mt-1 text-xl sm:text-3xl font-extrabold text-[#131917]">
             Escolha sua Expedição 4x4 no Tocantins
           </h2>
-          <p className="mt-1.5 text-sm sm:text-base text-[#4D5753]">
+          <p className="mt-1 text-xs sm:text-base text-[#4D5753]">
             Selecione até 3 pacotes em <strong>Comparar</strong> para analisar lado a lado atrativos,
             cidades-base e ritmo da viagem.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
+          <div className="relative w-full sm:w-auto">
             <input
               type="search"
               value={filters.query}
               onChange={(e) => onUpdateFilters({ query: e.target.value })}
               placeholder="Filtrar atrativo (ex: Rio Azuis, Dunas)..."
               aria-label="Filtrar roteiros por nome de atrativo"
-              className="w-64 sm:w-72 px-3.5 py-2 rounded-lg bg-white border border-[#D4CEC2] text-sm text-[#131917] placeholder:text-[#7A8580] focus:outline-none focus:border-[#D94E1F]"
+              className="w-full sm:w-72 px-3.5 py-2 rounded-lg bg-white border border-[#D4CEC2] text-sm text-[#131917] placeholder:text-[#7A8580] focus:outline-none focus:border-[#D94E1F]"
             />
           </div>
 
-          <div className="inline-flex items-center gap-2 bg-white border border-[#D4CEC2] rounded-lg px-3 py-2">
-            <ArrowUpDown className="w-4 h-4 text-[#5A6560]" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 bg-white border border-[#D4CEC2] rounded-lg px-3 py-2 w-full sm:w-auto">
+            <ArrowUpDown className="w-4 h-4 text-[#5A6560] shrink-0" aria-hidden="true" />
             <label htmlFor="sort-expeditions" className="sr-only">
               Ordenar roteiros
             </label>
@@ -82,7 +82,7 @@ export function ExpeditionExplorer({
               id="sort-expeditions"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortKey)}
-              className="bg-transparent text-sm font-semibold text-[#131917] focus:outline-none cursor-pointer"
+              className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#131917] focus:outline-none cursor-pointer"
             >
               <option value="recommended">Ordenar: Mais Procurados</option>
               <option value="days-asc">Menor Duração (2 → 5 dias)</option>
@@ -140,7 +140,7 @@ export function ExpeditionExplorer({
           </button>
         </div>
       ) : (
-        <div className="mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-5 sm:mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {sorted.map((exp) => (
             <ExpeditionCard
               key={exp.id}

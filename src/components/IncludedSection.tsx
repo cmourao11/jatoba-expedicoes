@@ -10,34 +10,38 @@ const ICON_MAP = {
 
 export function IncludedSection() {
   return (
-    <section id="tudo-incluso" className="bg-[#F2EFE9] border-y border-[#E4DFD5] py-14 sm:py-20">
+    <section id="tudo-incluso" className="bg-[#F2EFE9] border-y border-[#E4DFD5] py-9 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#D94E1F]">
+          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#D94E1F]">
             Transparência Total · Padrão Jatobá Expedições
           </span>
-          <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#131917]">
+          <h2 className="mt-1 text-xl sm:text-3xl font-extrabold text-[#131917]">
             Roteiros completos para você viver o Cerrado sem imprevistos
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-[#4D5753] leading-relaxed">
+          <p className="mt-1.5 sm:mt-2 text-xs sm:text-base text-[#4D5753] leading-relaxed">
             No Jalapão e nas Serras Gerais as distâncias são longas e remotas. Cuidamos de toda a
             operação terrestre de ponta a ponta a partir de Palmas - TO.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="mt-6 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {INCLUDED_ITEMS.map((item) => {
             const Icon = ICON_MAP[item.iconName];
             return (
               <div
                 key={item.title}
-                className="bg-white rounded-xl p-5 border border-[#E4DFD5] flex flex-col"
+                className="bg-white rounded-xl p-3.5 sm:p-5 border border-[#E4DFD5] flex flex-col"
               >
-                <div className="w-10 h-10 rounded-lg bg-[#E5F3F2] text-[#0B6E69] flex items-center justify-center">
-                  <Icon className="w-5 h-5" aria-hidden="true" />
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-[#E5F3F2] text-[#0B6E69] flex items-center justify-center">
+                  <Icon className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 text-base font-extrabold text-[#131917]">{item.title}</h3>
-                <p className="mt-2 text-sm text-[#4D5753] leading-relaxed">{item.description}</p>
+                <h3 className="mt-2.5 sm:mt-4 text-sm sm:text-base font-extrabold text-[#131917] leading-snug">
+                  {item.title}
+                </h3>
+                <p className="mt-1 sm:mt-2 text-xs sm:text-sm text-[#4D5753] leading-relaxed">
+                  {item.description}
+                </p>
               </div>
             );
           })}

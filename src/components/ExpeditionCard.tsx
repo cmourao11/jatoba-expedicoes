@@ -31,7 +31,7 @@ export function ExpeditionCard({
   return (
     <article className="bg-white rounded-xl border border-[#E4DFD5] overflow-hidden flex flex-col hover:border-[#C7BFB0] transition-colors shadow-xs">
       {/* Visual Header */}
-      <div className="relative aspect-[16/10] bg-[#1D2623] overflow-hidden">
+      <div className="relative aspect-[16/9] sm:aspect-[16/10] bg-[#1D2623] overflow-hidden">
         <img
           src={expedition.image}
           alt={expedition.imageAlt}
@@ -85,8 +85,8 @@ export function ExpeditionCard({
       </div>
 
       {/* Card Body */}
-      <div className="p-5 flex-1 flex flex-col">
-        <div className="flex items-center justify-between gap-2 text-xs text-[#5A6560] font-medium">
+      <div className="p-4 sm:p-5 flex-1 flex flex-col">
+        <div className="flex items-center justify-between gap-2 text-[11px] sm:text-xs text-[#5A6560] font-medium">
           <span className="inline-flex items-center gap-1">
             <MapPin className="w-3.5 h-3.5 text-[#D94E1F]" aria-hidden="true" />
             Saída: {expedition.departureCity}
@@ -96,10 +96,10 @@ export function ExpeditionCard({
           </span>
         </div>
 
-        <h3 className="mt-2 text-lg font-extrabold text-[#131917] leading-snug">
+        <h3 className="mt-1.5 sm:mt-2 text-base sm:text-lg font-extrabold text-[#131917] leading-snug">
           {expedition.title}
         </h3>
-        <p className="mt-1.5 text-sm text-[#4D5753] leading-relaxed line-clamp-2">
+        <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-[#4D5753] leading-relaxed line-clamp-2">
           {expedition.subtitle}
         </p>
 

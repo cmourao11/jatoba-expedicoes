@@ -11,16 +11,16 @@ export function SeasonalityPlanner({ onPickMonthForQuote }: SeasonalityPlannerPr
   const current = SEASON_MONTHS[selectedIdx];
 
   return (
-    <section id="quando-ir" className="bg-[#131917] text-[#FAF8F5] py-14 sm:py-20">
+    <section id="quando-ir" className="bg-[#131917] text-[#FAF8F5] py-9 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#F47B50]">
+          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#F47B50]">
             Planejador Inteligente de Temporada
           </span>
-          <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-white">
+          <h2 className="mt-1 text-xl sm:text-3xl font-extrabold text-white">
             Qual a melhor época para ir ao Jalapão e Serras Gerais?
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-[#C9D1CE]">
+          <p className="mt-1.5 sm:mt-2 text-xs sm:text-base text-[#C9D1CE]">
             Faz sol o ano inteiro no Tocantins e os fervedouros nunca turvam. Clique em cada mês
             abaixo para comparar transparência dos rios, volume das cachoeiras e movimento.
           </p>
@@ -28,7 +28,7 @@ export function SeasonalityPlanner({ onPickMonthForQuote }: SeasonalityPlannerPr
 
         {/* KAYAK-Style 12-Month Selector Bar */}
         <div
-          className="mt-8 grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-2"
+          className="mt-5 sm:mt-8 grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-1.5 sm:gap-2"
           role="tablist"
           aria-label="Meses do ano"
         >
@@ -48,15 +48,17 @@ export function SeasonalityPlanner({ onPickMonthForQuote }: SeasonalityPlannerPr
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedIdx(idx)}
-                className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
+                className={`p-2 sm:p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                   active
                     ? 'bg-white text-[#131917] border-[#D94E1F]'
                     : 'bg-white/5 text-[#DCE3DF] border-white/10 hover:bg-white/10'
                 }`}
               >
-                <span className="block text-xs font-extrabold tabular-nums">{item.short}</span>
-                <span className="mt-2 flex items-center gap-1 text-[11px] opacity-80 tabular-nums">
-                  <span className={`w-2 h-2 rounded-full ${indicatorColor}`} />
+                <span className="block text-[11px] sm:text-xs font-extrabold tabular-nums">
+                  {item.short}
+                </span>
+                <span className="mt-1 sm:mt-2 flex items-center gap-1 text-[10px] sm:text-[11px] opacity-80 tabular-nums">
+                  <span className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full ${indicatorColor}`} />
                   {item.avgTemp}
                 </span>
               </button>
@@ -65,7 +67,7 @@ export function SeasonalityPlanner({ onPickMonthForQuote }: SeasonalityPlannerPr
         </div>
 
         {/* Selected Month Detail Panel */}
-        <div className="mt-6 bg-[#1C2421] border border-white/10 rounded-xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="mt-4 sm:mt-6 bg-[#1C2421] border border-white/10 rounded-xl p-4 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-2.5 py-1 rounded bg-[#0B6E69] text-white text-xs font-bold">

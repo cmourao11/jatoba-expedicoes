@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.4.1] - 2026-12-08
+## [1.4.2] - 2026-12-08
 
-### Corrigido
-- Ajustado `vercel.json` na branch `main` (`git.deploymentEnabled["gh-pages"] = false` e `installCommand: "npm install"`) para impedir que a Vercel tente executar `vite build` sobre a branch estática `gh-pages` (que não possui `package.json`), além de incluir manifesto estático na própria `gh-pages` caso um redeploy manual seja acionado nela.
+### Melhorado
+- **Layout Mobile Otimizado:** Compactado o cabeçalho (`h-14`), o Hero e a caixa de busca multi-segmento em grade 2x2 estilo KAYAK no celular, reduzindo rolagem excessiva; transformadas as seções de Atrativos e Depoimentos em carrosséis horizontais com *snap-scroll* no mobile, grid 2x2 em "Tudo Incluso" e botão flutuante de WhatsApp compacto.

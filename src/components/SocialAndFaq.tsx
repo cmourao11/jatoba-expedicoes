@@ -18,8 +18,8 @@ export function SocialAndFaq({ onOpenQuoteModal }: SocialAndFaqProps) {
   return (
     <>
       {/* Social Proof + Instagram & WhatsApp Community Banner */}
-      <section className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl border border-[#E4DFD5] p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <section className="py-9 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-2xl border border-[#E4DFD5] p-4 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 sm:gap-6">
           <div className="flex items-start sm:items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-[#131917] text-white flex items-center justify-center shrink-0 border-2 border-[#D94E1F]">
               <InstagramIcon className="w-7 h-7 text-[#D94E1F]" />
@@ -69,12 +69,12 @@ export function SocialAndFaq({ onOpenQuoteModal }: SocialAndFaqProps) {
           </div>
         </div>
 
-        {/* Traveler Testimonials */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Traveler Testimonials (horizontal snap carousel on mobile) */}
+        <div className="mt-6 sm:mt-10 flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible">
           {REVIEWS.map((rev) => (
             <blockquote
               key={rev.id}
-              className="bg-white rounded-xl p-5 border border-[#E4DFD5] flex flex-col justify-between"
+              className="w-[82vw] max-w-[310px] shrink-0 snap-start sm:w-auto sm:max-w-none bg-white rounded-xl p-4 sm:p-5 border border-[#E4DFD5] flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center gap-1 text-[#C68928]" aria-label="Nota 5 de 5">
@@ -97,7 +97,7 @@ export function SocialAndFaq({ onOpenQuoteModal }: SocialAndFaqProps) {
       </section>
 
       {/* FAQ Section */}
-      <section id="duvidas" className="bg-[#F2EFE9] border-t border-[#E4DFD5] py-14 sm:py-20">
+      <section id="duvidas" className="bg-[#F2EFE9] border-t border-[#E4DFD5] py-9 sm:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <span className="text-xs font-bold uppercase tracking-wider text-[#0B6E69]">
