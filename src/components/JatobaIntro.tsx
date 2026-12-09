@@ -6,21 +6,10 @@ export function JatobaIntro() {
   const [visible, setVisible] = useState(false);
 
   const dismiss = () => {
-    try {
-      window.sessionStorage.setItem('jatoba-intro-seen', 'true');
-    } catch {
-      // The intro still closes when browser storage is unavailable.
-    }
     setVisible(false);
   };
 
   useEffect(() => {
-    try {
-      if (window.sessionStorage.getItem('jatoba-intro-seen')) return;
-    } catch {
-      // Keep the intro available if browser storage is disabled.
-    }
-
     setVisible(true);
     const timeout = window.setTimeout(dismiss, INTRO_DURATION_MS);
     return () => window.clearTimeout(timeout);
