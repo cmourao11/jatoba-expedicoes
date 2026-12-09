@@ -20,10 +20,10 @@ Leia este arquivo ao retomar uma tarefa neste repositório. Mantenha-o curto: de
 
 ## Estado mais recente conhecido — 2026-12-08
 
-- Último estado publicado antes da tarefa atual: commit `eede256`, branch `main` sincronizada com `origin/main`.
+- Último commit publicado: `c083421` (`Add per-itinerary photo and video galleries`), branch `main` sincronizada com `origin/main` em 2026-12-08.
 - Cada card de roteiro agora abre sua própria galeria. `ExpeditionGalleryModal.tsx` mostra capa, arte/fotos associadas e vídeos relevantes; inclui miniaturas, navegação por setas, Escape, foco contido/restaurado, controles nativos de vídeo e bloqueio do scroll de fundo.
 - `ExpeditionCard.tsx`, `ExpeditionExplorer.tsx` e `App.tsx` conectam o botão evidente “Ver fotos e vídeos” de cada capa ao modal. A galeria geral continua mostrando a coleção completa.
-- `npm run build` passou depois das mudanças, incluindo TypeScript, cliente, SSR e Clickmax. Resultado de commit/push desta implementação: atualizar após publicar.
+- `npm run build` passou depois das mudanças, incluindo TypeScript, cliente, SSR e Clickmax. Push confirmado para `https://github.com/cmourao11/jatoba-expedicoes`; árvore limpa após publicar.
 
 ## Atualização desta memória
 
