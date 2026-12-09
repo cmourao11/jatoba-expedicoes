@@ -20,11 +20,11 @@ Leia este arquivo ao retomar uma tarefa neste repositório. Mantenha-o curto: de
 
 ## Estado mais recente conhecido — 2026-12-08
 
-- Último estado publicado antes desta rodada: commit `7a0f21e`, branch `main` sincronizada com `origin/main`.
+- Último commit publicado: `8663b11` (`Keep expedition order and autoplay media galleries`), branch `main` sincronizada com `origin/main` em 2026-12-08.
 - Sequência dos pacotes é sempre 2, 3, 4 e 5 dias em toda a interface: array `EXPEDITIONS` nessa ordem; `ExpeditionExplorer` ordena por duração; comparação e seletor de orçamento usam a mesma ordem; orçamento inicia em 2 dias. Removida a pontuação antiga de destaque.
 - As galerias geral e individuais avançam fotos e vídeos a cada 3 segundos, com controle de pausa/reprodução. A galeria geral só avança enquanto visível; movimento reduzido desliga a reprodução automática; vídeos são silenciados durante autoplay.
 - A intro usa `public/images/jatoba-logo-oficial.png`, recorte transparente da marca oficial fornecida na arte do roteiro de 5 dias. Cada card de pacote continua abrindo sua própria galeria em `ExpeditionGalleryModal.tsx`.
-- `npm run build` passou após essas mudanças. Atualizar hash/push após publicar.
+- `npm run build` passou após essas mudanças. Push confirmado para o repositório oficial; árvore limpa após publicar.
 
 ## Atualização desta memória
 
