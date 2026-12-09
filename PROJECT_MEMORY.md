@@ -20,12 +20,12 @@ Leia este arquivo ao retomar uma tarefa neste repositório. Mantenha-o curto: de
 
 ## Estado mais recente conhecido — 2026-12-08
 
-- Último estado publicado antes da alteração atual: commit `0c1b34b`, branch `main` sincronizada com `origin/main`.
-- Sequência dos pacotes é sempre 2, 3, 4 e 5 dias em toda a interface: array `EXPEDITIONS` nessa ordem; `ExpeditionExplorer` ordena por duração; comparação e seletor de orçamento usam a mesma ordem; orçamento inicia em 2 dias. Removida a pontuação antiga de destaque.
-- As galerias geral e individuais avançam fotos e vídeos a cada 3 segundos, com controle de pausa/reprodução. A galeria geral só avança enquanto visível; movimento reduzido desliga a reprodução automática; vídeos são silenciados durante autoplay.
-- A intro usa `public/images/jatoba-logo-oficial.png`, recorte transparente da marca oficial fornecida na arte do roteiro de 5 dias. Cada card de pacote continua abrindo sua própria galeria em `ExpeditionGalleryModal.tsx`.
-- A intro aparece a cada carregamento da página; pular ou esperar o encerramento só afeta o carregamento atual. Não usa mais `sessionStorage` ou `localStorage`.
-- `npm run build` passou após essa alteração, incluindo cliente, SSR e Clickmax. A mudança foi commitada; conferir se o projeto continua limpo após commit.
+- Último estado no remoto antes desta atualização: commit `0c1b34b`; havia uma correção de replay da intro no commit local `63df129` ainda não publicada.
+- Sequência dos pacotes em todos os usos: 2, 3, 4 e 5 dias. Lista, comparação e seletor de orçamento usam essa ordem; o orçamento começa no pacote de 2 dias.
+- Galerias geral e individuais avançam fotos e vídeos a cada 3 segundos, com pausa/reprodução. A galeria geral só avança enquanto visível; movimento reduzido desliga autoplay; vídeos ficam mudos durante autoplay.
+- A intro roda em cada carregamento, sem gravar estado de conclusão/pulo no armazenamento do navegador.
+- A marca da intro usa o mesmo `public/favicon.svg` e o wordmark JATOBÁ EXPEDIÇÕES do cabeçalho. O arquivo de logo recortado que estava em `public/images/` foi removido por não ser a marca exata exibida na barra.
+- Build, commit e push desta atualização: registrar após validar e publicar.
 
 ## Atualização desta memória
 

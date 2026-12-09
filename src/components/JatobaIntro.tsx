@@ -84,8 +84,18 @@ export function JatobaIntro() {
       </div>
 
       <div className="intro-copy absolute inset-x-0 top-[11%] z-10 px-5 text-center">
-        <img src="./images/jatoba-logo-oficial.png" alt="Jatobá Expedições" className="mx-auto h-24 w-24 drop-shadow-2xl sm:h-28 sm:w-28" />
-        <h1 className="intro-title mt-2 text-4xl font-black uppercase leading-none tracking-[0.08em] text-white drop-shadow-lg sm:text-7xl">Jalapão</h1>
+        <div className="mx-auto inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-[#17261e]/75 px-3 py-2 text-left shadow-xl backdrop-blur-sm sm:gap-4 sm:px-4 sm:py-3">
+          <img src="./favicon.svg" alt="" className="h-14 w-14 shrink-0 rounded-xl shadow-lg sm:h-16 sm:w-16" />
+          <div className="leading-tight">
+            <p className="text-sm font-extrabold tracking-tight text-white sm:text-lg">
+              JATOBÁ <span className="text-[#F47B50]">EXPEDIÇÕES</span>
+            </p>
+            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/70 sm:text-xs">
+              Jalapão · TO
+            </p>
+          </div>
+        </div>
+        <h1 className="intro-title mt-4 text-4xl font-black uppercase leading-none tracking-[0.08em] text-white drop-shadow-lg sm:mt-5 sm:text-7xl">Jalapão</h1>
         <p className="intro-tagline mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/90 sm:text-base">Sinta a estrada. Viva o extraordinário.</p>
       </div>
 
