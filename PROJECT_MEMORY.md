@@ -20,12 +20,13 @@ Leia este arquivo ao retomar uma tarefa neste repositório. Mantenha-o curto: de
 
 ## Estado mais recente conhecido — 2026-12-08
 
-- Commit `5e51acd` foi sucedido pela implementação da galeria, roteiro de cinco dias conferido pela arte original, correção visual do Fervedouro Jatobá e intro cinematográfica de jipe.
+- Último commit publicado: `7615b57` (`Complete Jalapao itinerary and media gallery`), branch `main`, sincronizada com `origin/main` em 2026-12-08.
+- Commit contém a galeria, roteiro de cinco dias conferido pela arte original, correção visual do Fervedouro Jatobá e intro cinematográfica de jipe.
 - A galeria navegável em `src/components/MediaGallery.tsx` contém as artes e fotos de roteiro, fotos compartilhadas e quatro vídeos em `public/media/`; tem setas, indicadores, acessibilidade básica e controles nativos de vídeo.
 - `src/data/jatobaData.ts` reflete a programação impressa dos cinco dias. Boia-cross está no dia 4; rafting opcional e chegada a Palmas às 18h constam no dia 5. A arte original foi conferida visualmente.
 - `ATTRACTIONS` usa `public/images/fervedouro-jatoba-captura.jpg`, quadro do vídeo enviado do fervedouro. A intro em `JatobaIntro.tsx` e `index.css` dura cerca de 6,2 s e permite pular; pular ou concluir grava a escolha na sessão.
 - Build de produção, SSR e geração Clickmax passaram com `npm run build` após `npm ci` (sem vulnerabilidades relatadas pelo npm).
-- No momento desta atualização, alterações prontas para commit/push incluem `src/`, `public/`, os dois HTMLs gerados em `clickmax/` e esta memória. Confirmar branch/remoto e registrar hash/resultado do push após publicar.
+- Build passou; push confirmado para `https://github.com/cmourao11/jatoba-expedicoes`; árvore de trabalho limpa após publicar.
 
 ## Atualização desta memória
 
