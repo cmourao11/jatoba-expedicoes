@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Images, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Images, Pause, Play, X } from 'lucide-react';
 import type { Expedition } from '../types/expedition';
 
 type GalleryItem = {
@@ -50,7 +50,9 @@ interface ExpeditionGalleryModalProps {
 
 export function ExpeditionGalleryModal({ expedition, onClose }: ExpeditionGalleryModalProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
   const dialogRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const items = expedition
     ? [{ src: expedition.image, title: `Capa: ${expedition.title}`, alt: expedition.imageAlt }, ...(MEDIA_BY_DAYS[expedition.days] ?? MEDIA_BY_DAYS[2])]
     : [];
@@ -58,6 +60,7 @@ export function ExpeditionGalleryModal({ expedition, onClose }: ExpeditionGaller
   useEffect(() => {
     if (!expedition) return;
     setActiveIndex(0);
+    setIsPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
       if (event.key === 'ArrowLeft') setActiveIndex((index) => (index - 1 + items.length) % items.length);
@@ -88,6 +91,25 @@ export function ExpeditionGalleryModal({ expedition, onClose }: ExpeditionGaller
     };
   }, [expedition, items.length, onClose]);
 
+  useEffect(() => {
+    if (!expedition || !isPlaying) return;
+    const timeout = window.setTimeout(() => {
+      setActiveIndex((index) => (index + 1) % items.length);
+    }, 3000);
+    return () => window.clearTimeout(timeout);
+  }, [activeIndex, expedition, isPlaying, items.length]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (isPlaying) {
+      video.muted = true;
+      void video.play().catch(() => undefined);
+    } else {
+      video.pause();
+    }
+  }, [activeIndex, isPlaying]);
+
   if (!expedition || items.length === 0) return null;
 
   const active = items[activeIndex];
@@ -101,14 +123,17 @@ export function ExpeditionGalleryModal({ expedition, onClose }: ExpeditionGaller
         <header className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 sm:px-6">
           <div className="min-w-0">
             <p className="truncate text-sm font-extrabold sm:text-base">{expedition.title}</p>
-            <p className="mt-0.5 text-xs text-white/65">Galeria de fotos e vídeos · {activeIndex + 1} de {items.length}</p>
+            <p className="mt-0.5 text-xs text-white/65">Galeria automática · 3 s por mídia · {activeIndex + 1} de {items.length}</p>
           </div>
+          <button type="button" onClick={() => setIsPlaying((playing) => !playing)} aria-label={isPlaying ? 'Pausar troca automática' : 'Retomar troca automática'} aria-pressed={isPlaying} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 transition hover:bg-white/20 focus-visible:outline-white">
+            {isPlaying ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
+          </button>
           <button type="button" onClick={onClose} aria-label="Fechar galeria" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 transition hover:bg-white/20 focus-visible:outline-white"><X aria-hidden="true" /></button>
         </header>
 
         <div className="relative flex min-h-0 flex-1 items-center justify-center bg-black/25">
           {active.type === 'video' ? (
-            <video key={active.src} className="expedition-gallery-main" controls autoPlay playsInline preload="metadata" poster={active.poster} aria-label={active.title}>
+            <video ref={videoRef} key={active.src} className="expedition-gallery-main" controls playsInline preload="metadata" muted={isPlaying} aria-label={active.title}>
               <source src={active.src} type="video/mp4" />
               Seu navegador não reproduz este vídeo.
             </video>
@@ -120,7 +145,7 @@ export function ExpeditionGalleryModal({ expedition, onClose }: ExpeditionGaller
         </div>
 
         <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <p aria-live="polite" className="min-w-0 truncate text-sm font-semibold">{active.title}</p>
+          <p aria-live="polite" className="min-w-0 truncate text-sm font-semibold">{active.title} <span className="font-normal text-white/65">· troca em 3 s {isPlaying ? '' : '· pausada'}</span></p>
           <span className="shrink-0 inline-flex items-center gap-1.5 text-xs text-white/65"><Images className="h-4 w-4" aria-hidden="true" /> Fotos e vídeos</span>
         </div>
 

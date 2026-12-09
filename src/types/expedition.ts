@@ -25,7 +25,6 @@ export interface Expedition {
   modalities: Exclude<ModalitySlug, 'todos'>[];
   difficulty: TrailDifficulty;
   badge?: string;
-  featuredScore: number;
   image: string;
   imageAlt: string;
   idealFor: string;

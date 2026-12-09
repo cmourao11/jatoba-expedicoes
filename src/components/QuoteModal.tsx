@@ -20,7 +20,7 @@ export function QuoteModal({
 }: QuoteModalProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const [chosenExpId, setChosenExpId] = useState<string>(
-    initialExpedition?.id ?? EXPEDITIONS[2].id
+    initialExpedition?.id ?? EXPEDITIONS[0].id
   );
   const [modalityLabel, setModalityLabel] = useState('Carro Compartilhado');
   const [travelers, setTravelers] = useState(initialTravelers);
@@ -37,7 +37,7 @@ export function QuoteModal({
     return () => window.removeEventListener('keydown', handleKey);
   }, [onClose]);
 
-  const activeExp = EXPEDITIONS.find((e) => e.id === chosenExpId) ?? EXPEDITIONS[2];
+  const activeExp = EXPEDITIONS.find((e) => e.id === chosenExpId) ?? EXPEDITIONS[0];
 
   const messagePreview = buildQuoteMessage({
     expeditionTitle: activeExp.title,

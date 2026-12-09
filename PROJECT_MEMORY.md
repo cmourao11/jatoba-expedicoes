@@ -20,10 +20,11 @@ Leia este arquivo ao retomar uma tarefa neste repositório. Mantenha-o curto: de
 
 ## Estado mais recente conhecido — 2026-12-08
 
-- Último commit publicado: `e6b1e64` (`Show Jatoba logo in site header`), branch `main` sincronizada com `origin/main` em 2026-12-08.
-- Cada capa dos roteiros abre uma galeria individual com fotos, arte, vídeos relevantes, miniaturas, navegação por teclado e vídeo nativo; implementação em `src/components/ExpeditionGalleryModal.tsx`.
-- A barra superior exibe a marca Jatobá de `public/favicon.svg` ao lado do nome da empresa; implementação em `src/components/Navbar.tsx`.
-- Build de produção, SSR e Clickmax passaram após o ajuste da marca. Push confirmado para o repositório oficial; árvore de trabalho limpa após publicar.
+- Último estado publicado antes desta rodada: commit `7a0f21e`, branch `main` sincronizada com `origin/main`.
+- Sequência dos pacotes é sempre 2, 3, 4 e 5 dias em toda a interface: array `EXPEDITIONS` nessa ordem; `ExpeditionExplorer` ordena por duração; comparação e seletor de orçamento usam a mesma ordem; orçamento inicia em 2 dias. Removida a pontuação antiga de destaque.
+- As galerias geral e individuais avançam fotos e vídeos a cada 3 segundos, com controle de pausa/reprodução. A galeria geral só avança enquanto visível; movimento reduzido desliga a reprodução automática; vídeos são silenciados durante autoplay.
+- A intro usa `public/images/jatoba-logo-oficial.png`, recorte transparente da marca oficial fornecida na arte do roteiro de 5 dias. Cada card de pacote continua abrindo sua própria galeria em `ExpeditionGalleryModal.tsx`.
+- `npm run build` passou após essas mudanças. Atualizar hash/push após publicar.
 
 ## Atualização desta memória
 

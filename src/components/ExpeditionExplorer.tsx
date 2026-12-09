@@ -1,5 +1,4 @@
-import { ArrowUpDown, FilterX, GitCompareArrows, SlidersHorizontal, X } from 'lucide-react';
-import { useState } from 'react';
+import { FilterX, GitCompareArrows, SlidersHorizontal, X } from 'lucide-react';
 import type { Expedition, SearchFilters } from '../types/expedition';
 import { ExpeditionCard } from './ExpeditionCard';
 
@@ -17,8 +16,6 @@ interface ExpeditionExplorerProps {
   onOpenGallery: (expedition: Expedition) => void;
 }
 
-type SortKey = 'recommended' | 'days-asc' | 'days-desc';
-
 export function ExpeditionExplorer({
   expeditions,
   filters,
@@ -32,13 +29,7 @@ export function ExpeditionExplorer({
   onSelectQuote,
   onOpenGallery,
 }: ExpeditionExplorerProps) {
-  const [sortBy, setSortBy] = useState<SortKey>('recommended');
-
-  const sorted = [...expeditions].sort((a, b) => {
-    if (sortBy === 'days-asc') return a.days - b.days;
-    if (sortBy === 'days-desc') return b.days - a.days;
-    return b.featuredScore - a.featuredScore;
-  });
+  const sorted = [...expeditions].sort((a, b) => a.days - b.days);
 
   const hasActiveFilters =
     filters.region !== 'todos' ||
@@ -75,22 +66,6 @@ export function ExpeditionExplorer({
             />
           </div>
 
-          <div className="inline-flex items-center gap-2 bg-white border border-[#D4CEC2] rounded-lg px-3 py-2 w-full sm:w-auto">
-            <ArrowUpDown className="w-4 h-4 text-[#5A6560] shrink-0" aria-hidden="true" />
-            <label htmlFor="sort-expeditions" className="sr-only">
-              Ordenar roteiros
-            </label>
-            <select
-              id="sort-expeditions"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortKey)}
-              className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#131917] focus:outline-none cursor-pointer"
-            >
-              <option value="recommended">Ordenar: Mais Procurados</option>
-              <option value="days-asc">Menor Duração (2 → 5 dias)</option>
-              <option value="days-desc">Maior Imersão (5 → 2 dias)</option>
-            </select>
-          </div>
         </div>
       </div>
 

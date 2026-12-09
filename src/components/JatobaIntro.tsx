@@ -95,9 +95,8 @@ export function JatobaIntro() {
       </div>
 
       <div className="intro-copy absolute inset-x-0 top-[11%] z-10 px-5 text-center">
-        <img src="./favicon.svg" alt="" className="mx-auto h-14 w-14 drop-shadow-lg sm:h-16 sm:w-16" />
-        <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.38em] text-[#f1d280] sm:text-xs">Jatobá Expedições apresenta</p>
-        <h1 className="intro-title mt-3 text-4xl font-black uppercase leading-none tracking-[0.08em] text-white drop-shadow-lg sm:text-7xl">Jalapão</h1>
+        <img src="./images/jatoba-logo-oficial.png" alt="Jatobá Expedições" className="mx-auto h-24 w-24 drop-shadow-2xl sm:h-28 sm:w-28" />
+        <h1 className="intro-title mt-2 text-4xl font-black uppercase leading-none tracking-[0.08em] text-white drop-shadow-lg sm:text-7xl">Jalapão</h1>
         <p className="intro-tagline mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/90 sm:text-base">Sinta a estrada. Viva o extraordinário.</p>
       </div>
 
