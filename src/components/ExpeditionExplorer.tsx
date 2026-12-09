@@ -14,6 +14,7 @@ interface ExpeditionExplorerProps {
   onOpenCompare: () => void;
   onOpenDetails: (expedition: Expedition) => void;
   onSelectQuote: (expedition: Expedition) => void;
+  onOpenGallery: (expedition: Expedition) => void;
 }
 
 type SortKey = 'recommended' | 'days-asc' | 'days-desc';
@@ -29,6 +30,7 @@ export function ExpeditionExplorer({
   onOpenCompare,
   onOpenDetails,
   onSelectQuote,
+  onOpenGallery,
 }: ExpeditionExplorerProps) {
   const [sortBy, setSortBy] = useState<SortKey>('recommended');
 
@@ -150,6 +152,7 @@ export function ExpeditionExplorer({
               onToggleCompare={onToggleCompare}
               onOpenDetails={onOpenDetails}
               onSelectQuote={onSelectQuote}
+              onOpenGallery={onOpenGallery}
             />
           ))}
         </div>

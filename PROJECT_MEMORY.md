@@ -20,13 +20,10 @@ Leia este arquivo ao retomar uma tarefa neste repositório. Mantenha-o curto: de
 
 ## Estado mais recente conhecido — 2026-12-08
 
-- Último commit publicado: `7615b57` (`Complete Jalapao itinerary and media gallery`), branch `main`, sincronizada com `origin/main` em 2026-12-08.
-- Commit contém a galeria, roteiro de cinco dias conferido pela arte original, correção visual do Fervedouro Jatobá e intro cinematográfica de jipe.
-- A galeria navegável em `src/components/MediaGallery.tsx` contém as artes e fotos de roteiro, fotos compartilhadas e quatro vídeos em `public/media/`; tem setas, indicadores, acessibilidade básica e controles nativos de vídeo.
-- `src/data/jatobaData.ts` reflete a programação impressa dos cinco dias. Boia-cross está no dia 4; rafting opcional e chegada a Palmas às 18h constam no dia 5. A arte original foi conferida visualmente.
-- `ATTRACTIONS` usa `public/images/fervedouro-jatoba-captura.jpg`, quadro do vídeo enviado do fervedouro. A intro em `JatobaIntro.tsx` e `index.css` dura cerca de 6,2 s e permite pular; pular ou concluir grava a escolha na sessão.
-- Build de produção, SSR e geração Clickmax passaram com `npm run build` após `npm ci` (sem vulnerabilidades relatadas pelo npm).
-- Build passou; push confirmado para `https://github.com/cmourao11/jatoba-expedicoes`; árvore de trabalho limpa após publicar.
+- Último estado publicado antes da tarefa atual: commit `eede256`, branch `main` sincronizada com `origin/main`.
+- Cada card de roteiro agora abre sua própria galeria. `ExpeditionGalleryModal.tsx` mostra capa, arte/fotos associadas e vídeos relevantes; inclui miniaturas, navegação por setas, Escape, foco contido/restaurado, controles nativos de vídeo e bloqueio do scroll de fundo.
+- `ExpeditionCard.tsx`, `ExpeditionExplorer.tsx` e `App.tsx` conectam o botão evidente “Ver fotos e vídeos” de cada capa ao modal. A galeria geral continua mostrando a coleção completa.
+- `npm run build` passou depois das mudanças, incluindo TypeScript, cliente, SSR e Clickmax. Resultado de commit/push desta implementação: atualizar após publicar.
 
 ## Atualização desta memória
 

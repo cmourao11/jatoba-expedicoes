@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { AttractionsShowcase } from './components/AttractionsShowcase';
 import { CompareModal } from './components/CompareModal';
 import { ExpeditionExplorer } from './components/ExpeditionExplorer';
+import { ExpeditionGalleryModal } from './components/ExpeditionGalleryModal';
 import { HeroSearch } from './components/HeroSearch';
 import { IncludedSection } from './components/IncludedSection';
 import { ItineraryModal } from './components/ItineraryModal';
@@ -29,6 +30,7 @@ export function App() {
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
   const [detailExpedition, setDetailExpedition] = useState<Expedition | null>(null);
+  const [galleryExpedition, setGalleryExpedition] = useState<Expedition | null>(null);
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [quoteExpedition, setQuoteExpedition] = useState<Expedition | null>(null);
   const [preferredMonth, setPreferredMonth] = useState('Julho');
@@ -86,6 +88,8 @@ export function App() {
     setQuoteModalOpen(true);
   };
 
+  const closeExpeditionGallery = useCallback(() => setGalleryExpedition(null), []);
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#131917]">
       <JatobaIntro />
@@ -113,6 +117,7 @@ export function App() {
           onOpenCompare={() => setCompareOpen(true)}
           onOpenDetails={(exp) => setDetailExpedition(exp)}
           onSelectQuote={(exp) => handleOpenQuote(exp)}
+          onOpenGallery={(exp) => setGalleryExpedition(exp)}
         />
 
         <IncludedSection />
@@ -147,6 +152,8 @@ export function App() {
         onClose={() => setDetailExpedition(null)}
         onRequestQuote={(exp) => handleOpenQuote(exp)}
       />
+
+      <ExpeditionGalleryModal expedition={galleryExpedition} onClose={closeExpeditionGallery} />
 
       <CompareModal
         expeditions={comparedExpeditions}
