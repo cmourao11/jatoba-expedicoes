@@ -43,7 +43,7 @@ export function JatobaIntro() {
       </div>
       <div className="intro-dust absolute inset-x-0 bottom-[20%] h-16" aria-hidden="true" />
 
-      <div className="intro-jeep absolute bottom-[20%] left-1/2 z-10 w-[min(780px,94vw)] -translate-x-1/2" aria-hidden="true">
+      <div className="intro-jeep absolute bottom-[20%] left-0 z-10 w-[min(780px,94vw)]" aria-hidden="true">
         <svg viewBox="0 0 760 340" className="w-full overflow-visible" fill="none">
           <ellipse cx="390" cy="313" rx="340" ry="20" fill="#111b16" opacity=".6" />
           <g className="jeep-body">
