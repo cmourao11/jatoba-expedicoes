@@ -20,10 +20,10 @@ Leia este arquivo ao retomar uma tarefa neste repositório. Mantenha-o curto: de
 
 ## Estado mais recente conhecido — 2026-12-08
 
-- Último estado publicado antes da alteração atual: commit `549cc92`, branch `main` sincronizada com `origin/main`.
+- Último commit publicado: `e6b1e64` (`Show Jatoba logo in site header`), branch `main` sincronizada com `origin/main` em 2026-12-08.
 - Cada capa dos roteiros abre uma galeria individual com fotos, arte, vídeos relevantes, miniaturas, navegação por teclado e vídeo nativo; implementação em `src/components/ExpeditionGalleryModal.tsx`.
 - A barra superior exibe a marca Jatobá de `public/favicon.svg` ao lado do nome da empresa; implementação em `src/components/Navbar.tsx`.
-- Build de produção, SSR e Clickmax foram validados na implementação das galerias individuais. Registrar novo resultado/hash após publicar o ajuste da marca.
+- Build de produção, SSR e Clickmax passaram após o ajuste da marca. Push confirmado para o repositório oficial; árvore de trabalho limpa após publicar.
 
 ## Atualização desta memória
 
