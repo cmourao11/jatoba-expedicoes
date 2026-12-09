@@ -6,6 +6,7 @@ import { HeroSearch } from './components/HeroSearch';
 import { IncludedSection } from './components/IncludedSection';
 import { ItineraryModal } from './components/ItineraryModal';
 import { JatobaIntro } from './components/JatobaIntro';
+import { MediaGallery } from './components/MediaGallery';
 import { Navbar } from './components/Navbar';
 import { QuoteModal } from './components/QuoteModal';
 import { SeasonalityPlanner } from './components/SeasonalityPlanner';
@@ -117,6 +118,8 @@ export function App() {
         <IncludedSection />
 
         <AttractionsShowcase />
+
+        <MediaGallery />
 
         <SeasonalityPlanner onPickMonthForQuote={handlePickMonth} />
 

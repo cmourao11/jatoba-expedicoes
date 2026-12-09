@@ -1,18 +1,28 @@
 import { useEffect, useState } from 'react';
 
+const INTRO_DURATION_MS = 6200;
+
 export function JatobaIntro() {
   const [visible, setVisible] = useState(false);
 
+  const dismiss = () => {
+    try {
+      window.sessionStorage.setItem('jatoba-intro-seen', 'true');
+    } catch {
+      // The intro still closes when browser storage is unavailable.
+    }
+    setVisible(false);
+  };
+
   useEffect(() => {
-    const seen = window.sessionStorage.getItem('jatoba-intro-seen');
-    if (seen) return;
+    try {
+      if (window.sessionStorage.getItem('jatoba-intro-seen')) return;
+    } catch {
+      // Keep the intro available if browser storage is disabled.
+    }
 
     setVisible(true);
-    const timeout = window.setTimeout(() => {
-      setVisible(false);
-      window.sessionStorage.setItem('jatoba-intro-seen', 'true');
-    }, 1700);
-
+    const timeout = window.setTimeout(dismiss, INTRO_DURATION_MS);
     return () => window.clearTimeout(timeout);
   }, []);
 
@@ -20,31 +30,82 @@ export function JatobaIntro() {
 
   return (
     <div
-      className="jatoba-intro fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#183322] text-[#FAF8F5]"
-      aria-label="Jatobá Expedições: sua aventura no Jalapão começa agora"
+      className="jatoba-intro fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#17261e] text-[#FAF8F5]"
+      aria-label="Jatobá Expedições: aventura pelo Jalapão"
       role="status"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_80%,rgba(210,139,43,0.28),transparent_55%)]" />
-      <div className="relative flex flex-col items-center px-6 text-center">
-        <img src="./favicon.svg" alt="" className="h-16 w-16 drop-shadow-lg" />
-        <p className="mt-3 text-xs font-bold uppercase tracking-[0.35em] text-[#E6C57B]">Jatobá Expedições</p>
-        <h1 className="mt-2 text-2xl font-extrabold sm:text-4xl">O Jalapão te espera</h1>
-        <p className="mt-1 text-sm text-white/80">Estrada, natureza e boas histórias.</p>
-        <svg className="mt-5 w-64 max-w-[80vw]" viewBox="0 0 320 110" fill="none" aria-hidden="true">
-          <path d="M0 92 50 34l35 43 42-57 47 62 36-42 54 52 26-35 30 35H0Z" fill="#47694B" />
-          <path d="m46 39 4-5 8 10-8-2-4-3Zm75-11 6-8 8 12-8-2-6-2Z" fill="#D9C28C" />
-          <path d="M0 94c48-10 90-3 138 3 66 9 120-10 182-1v14H0V94Z" fill="#D7A54A" />
-          <g className="intro-car">
-            <path d="m72 77 10-18h77l15 18h18v23H61V84c0-4 5-7 11-7Z" fill="#F7F1DF" stroke="#24352B" strokeWidth="4" />
-            <path d="m91 63-8 14h35V63H91Zm33 0v14h42l-12-14h-30Z" fill="#547881" stroke="#24352B" strokeWidth="3" />
-            <path d="M57 83h136v12H57z" fill="#D94E1F" stroke="#24352B" strokeWidth="3" />
-            <path d="M71 91h22m78 0h12" stroke="#FFF7E5" strokeWidth="4" />
-            <circle cx="91" cy="99" r="11" fill="#202925" stroke="#D8D2C4" strokeWidth="4" />
-            <circle cx="169" cy="99" r="11" fill="#202925" stroke="#D8D2C4" strokeWidth="4" />
-            <path d="M106 84h38" stroke="#D94E1F" strokeWidth="3" />
+      <button
+        type="button"
+        onClick={dismiss}
+        className="absolute right-4 top-4 z-20 rounded-full border border-white/40 bg-black/25 px-4 py-2 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-black/50"
+      >
+        Pular intro <span aria-hidden="true">×</span>
+      </button>
+
+      <div className="intro-sky absolute inset-0" />
+      <div className="intro-sun absolute rounded-full" />
+      <div className="intro-mountains absolute inset-x-0 bottom-[25%]" aria-hidden="true">
+        <svg viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" className="h-full w-full">
+          <path d="M0 350 145 145l90 100L420 40l150 245 145-180 170 205 160-150 145 170 115-120 135 150v140H0Z" fill="#344e39" />
+          <path d="m365 113 55-73 48 82-50-21-53 12Zm365 28 25-76 39 63-36-5-28 18Z" fill="#d8c08a" opacity=".9" />
+          <path d="M0 327c175-48 302-8 439 4 172 15 279-57 458-39 209 21 348 3 543-42v150H0Z" fill="#526a3f" />
+          <path d="M0 373c242-60 399 14 622-10 224-24 447-50 818-4v41H0Z" fill="#1c3525" />
+        </svg>
+      </div>
+      <div className="intro-dust absolute inset-x-0 bottom-[20%] h-16" aria-hidden="true" />
+
+      <div className="intro-jeep absolute bottom-[20%] left-1/2 z-10 w-[min(780px,94vw)] -translate-x-1/2" aria-hidden="true">
+        <svg viewBox="0 0 760 340" className="w-full overflow-visible" fill="none">
+          <ellipse cx="390" cy="313" rx="340" ry="20" fill="#111b16" opacity=".6" />
+          <g className="jeep-body">
+            {/* roof rack */}
+            <path d="M178 104h317l30 19H161l17-19Z" fill="#262f2c" stroke="#151d19" strokeWidth="8" />
+            <path d="M190 93h277m-249 0v11m205-11v11" stroke="#d4c8a8" strokeWidth="6" strokeLinecap="round" />
+            {/* body and cabin */}
+            <path d="m111 212 32-81c7-18 22-29 44-29h291c21 0 42 12 52 31l32 61 60 20 20 36v41H94v-45l17-34Z" fill="#eee9d8" stroke="#1e2923" strokeWidth="10" strokeLinejoin="round" />
+            <path d="m174 132 24-19h119v70H151l23-51Zm159-19h140c12 0 24 8 31 20l28 50H333v-70Z" fill="#4d7277" stroke="#26342c" strokeWidth="8" />
+            <path d="M319 113v73m14-73v74" stroke="#d7d0be" strokeWidth="7" />
+            {/* front grille */}
+            <path d="m536 184 63 21 30 31v35h-82l-24-54 13-33Z" fill="#e9e2d0" stroke="#1e2923" strokeWidth="8" />
+            <path d="M558 208h46v51h-46z" fill="#28352f" />
+            <path d="M568 211v45m12-45v45m12-45v45m12-45v45" stroke="#d3c8ac" strokeWidth="5" />
+            {/* lights / bumper */}
+            <path d="m603 212 22 9v23h-24l-9-15 11-17Z" fill="#fff1a8" stroke="#27342d" strokeWidth="5" />
+            <path d="M86 269h565l-8 25H91l-5-25Z" fill="#d94e1f" stroke="#1c2921" strokeWidth="8" />
+            <path d="M109 241h34m464 17h26" stroke="#f7edce" strokeWidth="6" strokeLinecap="round" />
+            {/* side door lines and Jatoba badge */}
+            <path d="M328 190v74m166-74v74m-166-17h165" stroke="#c3baa3" strokeWidth="5" />
+            <rect x="377" y="204" width="72" height="34" rx="6" fill="#183923" />
+            <path d="M390 228c8-14 19-14 26-1 6-13 17-13 24 1" stroke="#e4c76d" strokeWidth="4" strokeLinecap="round" />
+            {/* rugged tires */}
+            <g className="jeep-wheel" transform="translate(198 274)">
+              <circle r="49" fill="#202622" stroke="#121815" strokeWidth="8" />
+              <circle r="29" fill="#a9a28f" stroke="#ded5be" strokeWidth="6" />
+              <circle r="10" fill="#4e5951" />
+              <path d="M0-40v-8m28 36 7 4M28 14l7 5M0 40v8m-28-36-7 4m7-30-7-5" stroke="#565f56" strokeWidth="7" strokeLinecap="round" />
+            </g>
+            <g className="jeep-wheel" transform="translate(550 274)">
+              <circle r="49" fill="#202622" stroke="#121815" strokeWidth="8" />
+              <circle r="29" fill="#a9a28f" stroke="#ded5be" strokeWidth="6" />
+              <circle r="10" fill="#4e5951" />
+              <path d="M0-40v-8m28 36 7 4M28 14l7 5M0 40v8m-28-36-7 4m7-30-7-5" stroke="#565f56" strokeWidth="7" strokeLinecap="round" />
+            </g>
           </g>
         </svg>
-        <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/55">Palmas • Jalapão • Tocantins</span>
+      </div>
+
+      <div className="intro-copy absolute inset-x-0 top-[11%] z-10 px-5 text-center">
+        <img src="./favicon.svg" alt="" className="mx-auto h-14 w-14 drop-shadow-lg sm:h-16 sm:w-16" />
+        <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.38em] text-[#f1d280] sm:text-xs">Jatobá Expedições apresenta</p>
+        <h1 className="intro-title mt-3 text-4xl font-black uppercase leading-none tracking-[0.08em] text-white drop-shadow-lg sm:text-7xl">Jalapão</h1>
+        <p className="intro-tagline mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/90 sm:text-base">Sinta a estrada. Viva o extraordinário.</p>
+      </div>
+
+      <div className="intro-bottom absolute inset-x-0 bottom-[5%] z-10 text-center">
+        <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-white/75 sm:text-xs">Palmas · Tocantins · Brasil</p>
+        <div className="mx-auto mt-3 h-1 w-40 overflow-hidden rounded-full bg-white/20">
+          <span className="intro-progress block h-full rounded-full bg-[#e3b950]" />
+        </div>
       </div>
     </div>
   );

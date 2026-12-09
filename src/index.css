@@ -36,24 +36,119 @@
   font-variant-numeric: tabular-nums;
 }
 
-@keyframes intro-car-drive {
-  from { transform: translateX(-150px); }
-  to { transform: translateX(170px); }
+@keyframes intro-sky-shift {
+  from { transform: scale(1.08) translateY(1%); }
+  to { transform: scale(1) translateY(0); }
 }
 
-@keyframes intro-fade-out {
+@keyframes intro-jeep-arrive {
+  0% { transform: translate(-105vw, 30px) scale(.78); }
+  62% { transform: translate(-43%, 0) scale(1.02); }
+  76% { transform: translate(-50%, -4px) scale(1); }
+  88% { transform: translate(-48%, 0) scale(1); }
+  100% { transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes intro-wheel-spin {
+  from { transform: rotate(0); }
+  to { transform: rotate(720deg); }
+}
+
+@keyframes intro-car-bounce {
+  0%, 55%, 100% { transform: translateY(0); }
+  62%, 75%, 88% { transform: translateY(-5px); }
+  68%, 81%, 94% { transform: translateY(2px); }
+}
+
+@keyframes intro-dust-blow {
+  0% { opacity: 0; transform: translateX(-15%) scaleX(.6); }
+  40% { opacity: .65; }
+  100% { opacity: 0; transform: translateX(22%) scaleX(1.2); }
+}
+
+@keyframes intro-copy-reveal {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes intro-title-reveal {
+  0% { opacity: 0; letter-spacing: .45em; filter: blur(8px); }
+  100% { opacity: 1; letter-spacing: .08em; filter: blur(0); }
+}
+
+@keyframes intro-progress-run {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes intro-screen-exit {
   to { opacity: 0; visibility: hidden; }
 }
 
-.intro-car {
-  animation: intro-car-drive 1.25s cubic-bezier(.35,.02,.62,1) both;
+.intro-sky {
+  background:
+    linear-gradient(180deg, rgba(31, 76, 94, .26), rgba(246, 186, 76, .16) 56%, rgba(16, 37, 25, .5)),
+    url('/images/hero-jalapao.jpg') center 42% / cover no-repeat,
+    linear-gradient(#4a9eba, #eebd68 60%, #263d27);
+  animation: intro-sky-shift 6s ease-out both;
 }
 
-.jatoba-intro {
-  animation: intro-fade-out .35s ease-out 1.35s forwards;
+.intro-sun {
+  width: clamp(70px, 13vw, 150px);
+  aspect-ratio: 1;
+  top: 31%;
+  right: 17%;
+  background: #ffe5a0;
+  box-shadow: 0 0 65px 25px rgba(255, 219, 124, .24);
+  animation: intro-sky-shift 5s ease-out both;
+}
+
+.intro-jeep {
+  animation: intro-jeep-arrive 5.2s cubic-bezier(.14,.75,.25,1) both;
+}
+
+.jeep-body {
+  transform-origin: 390px 285px;
+  animation: intro-car-bounce .55s ease-in-out 5 alternate;
+}
+
+.jeep-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: intro-wheel-spin 5s linear both;
+}
+
+.intro-dust {
+  background: radial-gradient(ellipse at 34% 50%, rgba(226, 180, 98, .65), transparent 62%);
+  filter: blur(10px);
+  animation: intro-dust-blow 3.8s ease-out 1.2s both;
+}
+
+.intro-copy { animation: intro-copy-reveal .9s ease-out .35s both; }
+.intro-title { animation: intro-title-reveal 1.2s cubic-bezier(.16,1,.3,1) .75s both; }
+.intro-tagline { animation: intro-copy-reveal .8s ease-out 1.45s both; }
+.intro-progress { animation: intro-progress-run 6.2s linear both; }
+.jatoba-intro { animation: intro-screen-exit .65s ease-in 5.65s forwards; }
+
+.gallery-media {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 62vw, 680px);
+  object-fit: contain;
+  background: #17261e;
+}
+
+@media (max-width: 640px) {
+  .intro-jeep { bottom: 22%; width: 112vw; }
+  .intro-copy { top: 12%; }
+  .intro-sun { top: 38%; right: 12%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-car { animation-duration: .01ms; }
-  .jatoba-intro { animation-duration: .01ms; animation-delay: 1.2s; }
+  .intro-sky, .intro-sun, .intro-jeep, .jeep-body, .jeep-wheel, .intro-dust,
+  .intro-copy, .intro-title, .intro-tagline, .intro-progress, .jatoba-intro {
+    animation-duration: .01ms;
+    animation-delay: 0ms;
+  }
+  .jatoba-intro { animation-delay: 2s; }
 }
