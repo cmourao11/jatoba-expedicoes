@@ -20,13 +20,13 @@ Leia este arquivo ao retomar uma tarefa neste repositório. Mantenha-o curto: de
 
 ## Estado mais recente conhecido — 2026-12-08
 
-- Último estado publicado antes desta correção: commit `9453503`, branch `main` sincronizada com `origin/main`.
+- Último commit publicado: `4e18f22` (`Make intro jeep cross the mobile viewport`), branch `main` sincronizada com `origin/main` em 2026-12-09.
 - Sequência dos pacotes em todos os usos: 2, 3, 4 e 5 dias. Lista, comparação e seletor de orçamento usam essa ordem; o orçamento começa no pacote de 2 dias.
 - Galerias geral e individuais avançam fotos e vídeos a cada 3 segundos, com pausa/reprodução. A galeria geral só avança enquanto visível; movimento reduzido desliga autoplay; vídeos ficam mudos durante autoplay.
 - A intro roda em cada carregamento, sem gravar estado de conclusão/pulo no armazenamento do navegador.
 - A marca da intro usa o mesmo `public/favicon.svg` e o wordmark JATOBÁ EXPEDIÇÕES do cabeçalho. O arquivo de logo recortado que estava em `public/images/` foi removido por não ser a marca exata exibida na barra.
 - O jipe da intro atravessa o viewport da esquerda para a direita, entrando e saindo completamente da tela; as posições são responsivas e não combinam translação de keyframe com a centralização Tailwind. Para `prefers-reduced-motion`, fica centralizado sem animação.
-- Build passou; registrar commit/push após publicar a correção do percurso móvel.
+- Build passou; push confirmado para o repositório oficial; árvore de trabalho limpa após publicar.
 
 ## Atualização desta memória
 
