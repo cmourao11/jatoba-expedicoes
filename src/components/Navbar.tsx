@@ -1,4 +1,4 @@
-import { Compass, GitCompareArrows, MapPin, Menu, X } from 'lucide-react';
+import { GitCompareArrows, MapPin, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { BRAND_INFO } from '../data/jatobaData';
 import { buildWhatsAppUrl } from '../utils/quoteUrl';
@@ -61,9 +61,11 @@ export function Navbar({ compareCount, onOpenCompare, onOpenQuickQuote }: Navbar
       {/* Main Navigation Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
         <a href="#" className="flex items-center gap-2.5 sm:gap-3 group" aria-label="Jatobá Expedições - Início">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#D94E1F] flex items-center justify-center text-white shadow-sm group-hover:bg-[#B83D14] transition-colors">
-            <Compass className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
-          </div>
+          <img
+            src="./favicon.svg"
+            alt=""
+            className="h-10 w-10 rounded-xl shadow-sm transition-transform group-hover:scale-105 sm:h-11 sm:w-11"
+          />
           <div className="leading-tight">
             <span className="block font-extrabold text-sm sm:text-base tracking-tight text-white">
               JATOBÁ <span className="text-[#D94E1F]">EXPEDIÇÕES</span>
